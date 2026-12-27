@@ -1,3 +1,6 @@
+import { Play } from "lucide-react";
+import { useState, type RefObject } from "react";
+
 import {
   gameRules,
   quizTitle,
@@ -6,14 +9,26 @@ import {
   type OpenQuestion,
   type PairQuestion,
   type QuizImage,
+  type QuizVideo,
   type Question,
   type Slide,
 } from "@/lib/quiz";
 
 const letters = ["A", "B", "C", "D"] as const;
 
-export function SlideView({ slide }: { slide: Slide }) {
+export function SlideView({
+  slide,
+  videoRef,
+  onVideoEnded,
+}: {
+  slide: Slide;
+  videoRef: RefObject<HTMLVideoElement | null>;
+  onVideoEnded: () => void;
+}) {
   if (slide.kind === "title") return <TitleSlide />;
+  if (slide.kind === "video") {
+    return <VideoSlide video={slide.video} videoRef={videoRef} onEnded={onVideoEnded} />;
+  }
   if (slide.kind === "block") return <BlockSlide block={slide.block} />;
   if (slide.kind === "answers") return <AnswersSlide block={slide.block} />;
   return (
@@ -23,6 +38,43 @@ export function SlideView({ slide }: { slide: Slide }) {
       index={slide.index}
       reveal={slide.reveal}
     />
+  );
+}
+
+/** The video alone, filling the stage: it waits for a key press to start and reports when it ends. */
+function VideoSlide({
+  video,
+  videoRef,
+  onEnded,
+}: {
+  video: QuizVideo;
+  videoRef: RefObject<HTMLVideoElement | null>;
+  onEnded: () => void;
+}) {
+  const [started, setStarted] = useState(false);
+  return (
+    <div className="relative h-full bg-black">
+      <video
+        ref={videoRef}
+        data-testid="scene-video"
+        src={video.url}
+        poster={video.poster}
+        aria-label={video.label}
+        preload="auto"
+        playsInline
+        onPlay={() => setStarted(true)}
+        onEnded={onEnded}
+        className="h-full w-full object-contain"
+      />
+      {!started && (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center">
+          <span className="flex items-center gap-[24px] rounded-full bg-primary px-[48px] py-[24px] font-display text-[44px] font-bold text-primary-foreground">
+            <Play className="size-[48px] fill-current" />
+            Szóköz: indítás
+          </span>
+        </div>
+      )}
+    </div>
   );
 }
 

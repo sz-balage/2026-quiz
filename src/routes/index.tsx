@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Maximize } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
 import { SlideView } from "@/components/quiz/SlideView";
@@ -45,6 +45,16 @@ function Index() {
     [navigate, last],
   );
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const isVideo = slide?.kind === "video";
+
+  /** On a video slide the first press starts the video; any other press moves on. */
+  const forward = useCallback(() => {
+    const video = videoRef.current;
+    if (isVideo && video && video.paused && !video.ended) void video.play();
+    else go(current + 1);
+  }, [isVideo, go, current]);
+
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void document.documentElement.requestFullscreen();
@@ -62,7 +72,7 @@ function Index() {
     const onKey = (e: KeyboardEvent) => {
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
         e.preventDefault();
-        go(current + 1);
+        forward();
       } else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) {
         e.preventDefault();
         go(current - 1);
@@ -72,7 +82,7 @@ function Index() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, go, last, toggleFullscreen]);
+  }, [current, forward, go, last, toggleFullscreen]);
 
   return (
     <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-black">
@@ -87,7 +97,9 @@ function Index() {
         }}
       >
         <div key={current} className="slide-in h-full">
-          {slide ? <SlideView slide={slide} /> : null}
+          {slide ? (
+            <SlideView slide={slide} videoRef={videoRef} onVideoEnded={() => go(current + 1)} />
+          ) : null}
         </div>
 
         <div className="absolute inset-x-0 bottom-0 h-[8px] bg-muted">
@@ -113,7 +125,7 @@ function Index() {
           <button
             type="button"
             aria-label="Következő dia"
-            onClick={() => go(current + 1)}
+            onClick={forward}
             disabled={current === last}
             className="grid size-[56px] place-items-center rounded-full hover:bg-muted disabled:opacity-30"
           >

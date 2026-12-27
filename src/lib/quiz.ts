@@ -241,6 +241,36 @@ const blockList: Omit<Block, "number">[] = [
         text: "Az Office amerikai változata 2005-ben indult az NBC-n. Melyik pennsylvaniai városban játszódik a sorozat?",
         answer: "Scranton",
       },
+      {
+        kind: "open",
+        text: "A Better Call Saul fekete-fehér jeleneteiben Saul Goodman Gene Takavic álnéven bujkál Omahában. Melyik üzletlánc egyik boltját vezeti?",
+        answer: "Cinnabon",
+      },
+      {
+        kind: "open",
+        text: "Melyik magyar úszó nyerte a legtöbb olimpiai aranyérmet?",
+        answer: "Egerszegi Krisztina (5 arany)",
+      },
+      {
+        kind: "open",
+        text: "A One Piece-ben mi Luffy ördöggyümölcsének valódi neve, amelyet a Világkormány évszázadokon át Gomu Gomu no Mi néven rejtegetett?",
+        answer: "Hito Hito no Mi, Nika modell",
+      },
+      {
+        kind: "open",
+        text: "Mit üzen a szerver a 418-as HTTP státuszkóddal?",
+        answer: "„I'm a teapot” – Teáskanna vagyok",
+      },
+      {
+        kind: "open",
+        text: "Melyik állat ujjlenyomata hasonlít annyira az emberére, hogy még mikroszkóp alatt is alig lehet megkülönböztetni tőle?",
+        answer: "Koala",
+      },
+      {
+        kind: "open",
+        text: "Melyik rapper kapott elsőként zenei Pulitzer-díjat, 2018-ban?",
+        answer: "Kendrick Lamar (DAMN.)",
+      },
     ],
   },
 ];
@@ -254,14 +284,21 @@ export type Slide =
   | { kind: "title" }
   | { kind: "block"; block: Block }
   | { kind: "answers"; block: Block }
+  | { kind: "video"; block: Block; video: QuizVideo }
   | { kind: "question"; block: Block; question: Question; index: number; reveal: boolean };
 
-/** Each block: intro, every question, a divider, then every question again with the answer shown. */
+/**
+ * Each block: intro, every question, a divider, then every question again with the answer shown.
+ * A question with a video gets the video on a slide of its own right before it, in the first pass only.
+ */
 export function buildSlides(source: Block[]): Slide[] {
   const slides: Slide[] = [{ kind: "title" }];
   for (const block of source) {
     slides.push({ kind: "block", block });
     block.questions.forEach((question, index) => {
+      if (question.kind === "open" && question.video) {
+        slides.push({ kind: "video", block, video: question.video });
+      }
       slides.push({ kind: "question", block, question, index, reveal: false });
     });
     slides.push({ kind: "answers", block });
