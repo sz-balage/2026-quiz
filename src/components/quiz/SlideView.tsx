@@ -203,7 +203,7 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
     <>
       <h2
         className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
-          long || question.image ? "text-[60px]" : "text-[72px]"
+          long || question.image || question.video ? "text-[60px]" : "text-[72px]"
         }`}
       >
         {question.text}
@@ -218,8 +218,42 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
             />
             {reveal && <AnswerCard answer={question.answer} />}
           </div>
+        ) : question.video ? (
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
+            <video
+              src={question.video.url}
+              poster={question.video.poster}
+              aria-label={question.video.label}
+              controls
+              preload="metadata"
+              className="aspect-video h-[560px] rounded-3xl border-2 border-border bg-black"
+            />
+            {reveal && <AnswerCard answer={question.answer} />}
+          </div>
         ) : (
-          reveal && <AnswerCard answer={question.answer} />
+          reveal && (
+            <>
+              <AnswerCard answer={question.answer} />
+              {question.details && (
+                <ul className="mt-[28px] grid grid-cols-3 gap-[24px]">
+                  {question.details.map((detail) => (
+                    <li
+                      key={detail.from}
+                      className="rounded-3xl border-2 border-border bg-card px-[36px] py-[24px]"
+                    >
+                      <p className="font-display text-[26px] font-semibold uppercase tracking-[0.2em] text-accent">
+                        {detail.language}
+                      </p>
+                      <p className="font-display text-[60px] font-extrabold leading-[1.1] text-primary">
+                        {detail.word}
+                      </p>
+                      <p className="truncate text-[32px] text-muted-foreground">{detail.from}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )
         )}
       </div>
     </>
@@ -231,22 +265,18 @@ function PairFigure({
   name,
   country,
   reveal,
-  position,
 }: {
   image: QuizImage;
   name: string;
   country: string;
   reveal: boolean;
-  position: string;
 }) {
   return (
     <figure className="flex min-w-0 flex-col gap-[18px]">
       <img
         src={image.url}
         alt={reveal ? name : image.alt}
-        className={`h-[480px] w-full rounded-3xl border-2 border-border ${
-          image.contain ? "bg-card object-contain" : `object-cover ${position}`
-        }`}
+        className="h-[480px] w-full rounded-3xl border-2 border-border bg-card object-contain"
       />
       <figcaption
         className={`rounded-2xl border-2 border-border bg-card px-[28px] py-[14px] ${
@@ -287,14 +317,12 @@ function PairBody({ question, reveal }: { question: PairQuestion; reveal: boolea
           name={question.celebrity.name}
           country={question.celebrity.country}
           reveal={reveal}
-          position="object-[center_25%]"
         />
         <PairFigure
           image={question.place.image}
           name={question.place.name}
           country={question.place.country}
           reveal={reveal}
-          position="object-[center_40%]"
         />
       </div>
     </>

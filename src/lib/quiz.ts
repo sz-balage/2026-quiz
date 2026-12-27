@@ -1,19 +1,23 @@
 import aotWalls from "@/assets/aot-walls.jpg.asset.json";
-import atomium from "@/assets/atomium.jpg.asset.json";
+import atomium from "@/assets/atomium-wide.jpg.asset.json";
+import capeTown from "@/assets/cape-town.jpg.asset.json";
 import bran from "@/assets/bran.jpg.asset.json";
 import carlsen from "@/assets/carlsen.jpg.asset.json";
 import dali from "@/assets/dali.jpg.asset.json";
 import doncic from "@/assets/doncic.jpg.asset.json";
 import doomsdayStream from "@/assets/doomsday-stream.png.asset.json";
+import gta6Poster from "@/assets/gta6-poster.jpg.asset.json";
+import gta6Scene from "@/assets/gta6-scene.mp4.asset.json";
 import genghis from "@/assets/genghis.jpg.asset.json";
 import keanu from "@/assets/keanu.jpg.asset.json";
 import mercury from "@/assets/mercury.jpg.asset.json";
 import minimap from "@/assets/minimap.png.asset.json";
 import petra from "@/assets/petra.jpg.asset.json";
-import tableMountain from "@/assets/table.jpg.asset.json";
 
-/** `contain` shows the whole picture instead of cropping it to the frame. */
-export type QuizImage = { url: string; alt: string; contain?: boolean };
+export type QuizImage = { url: string; alt: string };
+export type QuizVideo = { url: string; poster: string; label: string };
+/** One line of an answer breakdown, shown under the answer on the reveal slide. */
+export type AnswerDetail = { word: string; language: string; from: string };
 
 /** Four options, one correct. */
 export type ChoiceQuestion = {
@@ -31,6 +35,8 @@ export type OpenQuestion = {
   text: string;
   answer: string;
   image?: QuizImage;
+  video?: QuizVideo;
+  details?: AnswerDetail[];
 };
 
 /** Celebrity + landmark: name the countries bordering both of their countries. */
@@ -64,9 +70,9 @@ export const gameRules = [
 const pairText =
   "Mely ország(ok) szomszédos(ak) a híresség szülőhazájával és a helyszín országával is?";
 
-export const blocks: Block[] = [
+/** Blocks in playing order; their numbers are assigned from this order. */
+const blockList: Omit<Block, "number">[] = [
   {
-    number: "01",
     name: "Feleletválasztós kérdések",
     points: 10,
     rules: ["10 kérdés", "4 válaszlehetőség", "1 helyes válasz", "Helyes válaszonként 1 pont"],
@@ -127,7 +133,6 @@ export const blocks: Block[] = [
     ],
   },
   {
-    number: "03",
     name: "Celebföldrajz",
     points: 10,
     rules: ["Balra egy híresség, jobbra egy helyszín", "Melyik ország szomszédos mindkettővel?", "Feladványonként 2 pont"],
@@ -143,7 +148,7 @@ export const blocks: Block[] = [
         kind: "pair",
         text: pairText,
         celebrity: { name: "Salvador Dalí", country: "Spanyolország", image: { url: dali.url, alt: "Egy híresség portréja" } },
-        place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium.url, alt: "Egy gömbökből álló építmény", contain: true } },
+        place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium.url, alt: "Egy gömbökből álló építmény" } },
         answer: "Franciaország",
       },
       {
@@ -164,13 +169,12 @@ export const blocks: Block[] = [
         kind: "pair",
         text: pairText,
         celebrity: { name: "Freddie Mercury", country: "Tanzánia", image: { url: mercury.url, alt: "Egy híresség a színpadon" } },
-        place: { name: "Asztal-hegy, Fokváros", country: "Dél-afrikai Köztársaság", image: { url: tableMountain.url, alt: "Egy lapos tetejű hegy a tenger mögött" } },
+        place: { name: "Fokváros", country: "Dél-afrikai Köztársaság", image: { url: capeTown.url, alt: "Egy nagyváros felhőkarcolói és kikötője felülről" } },
         answer: "Mozambik",
       },
     ],
   },
   {
-    number: "04",
     name: "Kapcsolat kör",
     points: 11,
     rules: ["A válaszok között közös kapcsolat van", "Helyes válaszonként 1 pont", "A kapcsolat megnevezése 2 pont"],
@@ -182,7 +186,7 @@ export const blocks: Block[] = [
       },
       {
         kind: "open",
-        text: "1938-ban a seattle-i Mountaineers Club két hegymászója, Lloyd és Mary Anderson lett az 1-es és 2-es számú tagja annak a szövetkezetnek, amely ma már az egész USA-ban jelen van. Mi a neve?",
+        text: "1938-ban a seattle-i Mountaineers hegymászóklub két tagja, Lloyd és Mary Anderson lett az első és második tagja egy szövetkezetnek, amely ma már egész Amerikában működtet üzleteket. Mi a neve?",
         answer: "REI",
       },
       {
@@ -192,28 +196,36 @@ export const blocks: Block[] = [
       },
       {
         kind: "open",
-        text: "Melyik előadó albumai a Born to Die, az Ultraviolence és a Norman Fucking Rockwell!?",
+        text: "Amerikai énekesnő, akinek a művészneve latinosan cseng. Egyik slágere egy nyári szomorúságról szól, és ő énekli A nagy Gatsby betétdalát is. Ki ő?",
         answer: "Lana Del Rey",
       },
       {
         kind: "open",
-        text: "Hogy hívják Jázmin hercegnő tigrisét a Disney Aladdin című filmjében?",
+        text: "Hogy hívják Jázmin hercegnő tigrisét a Disney Aladdinjában?",
         answer: "Rajah",
       },
       {
         kind: "open",
-        text: "Melyik „trombitás zenekarban” játszik George, aki csak ritmusgitározik (minden akkordot ismer), és Harry, aki bármit eljátszik honky-tonk stílusban?",
-        answer: "The Sultans of Swing",
+        text: "A jelenet alatt szóló dalt játszó zenekarnak melyik a legtöbbször meghallgatott száma Spotifyon? (~2 milliárd lejátszással)",
+        answer: "Sultans of Swing",
+        video: { url: gta6Scene.url, poster: gta6Poster.url, label: "Jelenet a GTA 6-ból" },
       },
       {
         kind: "open",
         text: "Mi a kapcsolat az előző 6 válasz között?",
         answer: "„Király” különböző nyelveken",
+        details: [
+          { word: "Rex", language: "latin", from: "T. rex" },
+          { word: "Rei", language: "portugál", from: "REI" },
+          { word: "King", language: "angol", from: "Stephen King" },
+          { word: "Rey", language: "spanyol", from: "Lana Del Rey" },
+          { word: "Rajah", language: "hindi", from: "Rajah" },
+          { word: "Sultan", language: "arab", from: "Sultans of Swing" },
+        ],
       },
     ],
   },
   {
-    number: "05",
     name: "Általános kérdések",
     points: 10,
     rules: ["Nyílt végű kérdések", "Helyes válaszonként 1 pont"],
@@ -232,6 +244,11 @@ export const blocks: Block[] = [
     ],
   },
 ];
+
+export const blocks: Block[] = blockList.map((block, i) => ({
+  ...block,
+  number: String(i + 1).padStart(2, "0"),
+}));
 
 export type Slide =
   | { kind: "title" }
