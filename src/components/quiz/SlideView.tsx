@@ -1,4 +1,14 @@
-import { gameRules, quizTitle, type Block, type Question, type Slide } from "@/lib/quiz";
+import {
+  gameRules,
+  quizTitle,
+  type Block,
+  type ChoiceQuestion,
+  type OpenQuestion,
+  type PairQuestion,
+  type QuizImage,
+  type Question,
+  type Slide,
+} from "@/lib/quiz";
 
 const letters = ["A", "B", "C", "D"] as const;
 
@@ -92,6 +102,31 @@ function QuestionSlide({
   index: number;
   reveal: boolean;
 }) {
+  return (
+    <div className="flex h-full flex-col p-[90px] pb-[120px]">
+      <header className="flex items-center justify-between font-display text-[30px] font-semibold uppercase tracking-[0.2em]">
+        <span className="text-muted-foreground">
+          {block.number} · {block.name}
+        </span>
+        <span className="flex items-center gap-[20px]">
+          {reveal && (
+            <span className="rounded-full bg-accent px-[26px] py-[8px] text-accent-foreground">
+              Megoldás
+            </span>
+          )}
+          <span className="text-primary">
+            {index + 1}. kérdés / {block.questions.length}
+          </span>
+        </span>
+      </header>
+      {question.kind === "choice" && <ChoiceBody question={question} reveal={reveal} />}
+      {question.kind === "open" && <OpenBody question={question} reveal={reveal} />}
+      {question.kind === "pair" && <PairBody question={question} reveal={reveal} />}
+    </div>
+  );
+}
+
+function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: boolean }) {
   const options = (
     <ol className={question.image ? "grid gap-[22px]" : "grid grid-cols-2 gap-[28px]"}>
       {question.options.map((option, i) => {
@@ -111,9 +146,7 @@ function QuestionSlide({
           >
             <span
               className={`grid size-[84px] shrink-0 place-items-center rounded-2xl font-display text-[48px] font-extrabold ${
-                reveal && isCorrect
-                  ? "bg-primary-foreground text-primary"
-                  : "bg-muted text-primary"
+                reveal && isCorrect ? "bg-primary-foreground text-primary" : "bg-muted text-primary"
               }`}
             >
               {letters[i]}
@@ -126,23 +159,7 @@ function QuestionSlide({
   );
 
   return (
-    <div className="flex h-full flex-col p-[90px] pb-[120px]">
-      <header className="flex items-center justify-between font-display text-[30px] font-semibold uppercase tracking-[0.2em]">
-        <span className="text-muted-foreground">
-          {block.number} · {block.name}
-        </span>
-        <span className="flex items-center gap-[20px]">
-          {reveal && (
-            <span className="rounded-full bg-accent px-[26px] py-[8px] text-accent-foreground">
-              Megoldás
-            </span>
-          )}
-          <span className="text-primary">
-            {index + 1}. kérdés / {block.questions.length}
-          </span>
-        </span>
-      </header>
-
+    <>
       <h2
         className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
           question.image ? "text-[56px]" : "text-[72px]"
@@ -150,7 +167,6 @@ function QuestionSlide({
       >
         {question.text}
       </h2>
-
       <div className="mt-auto">
         {question.image ? (
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-[50px]">
@@ -165,6 +181,122 @@ function QuestionSlide({
           options
         )}
       </div>
+    </>
+  );
+}
+
+function AnswerCard({ answer }: { answer: string }) {
+  return (
+    <div
+      data-testid="answer"
+      className="answer-pop rounded-3xl bg-primary px-[50px] py-[36px] text-primary-foreground"
+    >
+      <p className="font-display text-[28px] font-semibold uppercase tracking-[0.25em]">Válasz</p>
+      <p className="mt-[6px] font-display text-[76px] font-extrabold leading-[1.05]">{answer}</p>
     </div>
+  );
+}
+
+function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolean }) {
+  const long = question.text.length > 140;
+  return (
+    <>
+      <h2
+        className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
+          long || question.image ? "text-[60px]" : "text-[72px]"
+        }`}
+      >
+        {question.text}
+      </h2>
+      <div className="mt-auto">
+        {question.image ? (
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
+            <img
+              src={question.image.url}
+              alt={question.image.alt}
+              className="h-[560px] w-auto rounded-3xl border-2 border-border object-contain"
+            />
+            {reveal && <AnswerCard answer={question.answer} />}
+          </div>
+        ) : (
+          reveal && <AnswerCard answer={question.answer} />
+        )}
+      </div>
+    </>
+  );
+}
+
+function PairFigure({
+  image,
+  name,
+  country,
+  reveal,
+  position,
+}: {
+  image: QuizImage;
+  name: string;
+  country: string;
+  reveal: boolean;
+  position: string;
+}) {
+  return (
+    <figure className="flex min-w-0 flex-col gap-[18px]">
+      <img
+        src={image.url}
+        alt={reveal ? name : image.alt}
+        className={`h-[480px] w-full rounded-3xl border-2 border-border ${
+          image.contain ? "bg-card object-contain" : `object-cover ${position}`
+        }`}
+      />
+      <figcaption
+        className={`rounded-2xl border-2 border-border bg-card px-[28px] py-[14px] ${
+          reveal ? "" : "invisible"
+        }`}
+      >
+        <p className="truncate text-[34px] font-semibold leading-tight">{name}</p>
+        <p className="font-display text-[30px] font-bold text-accent">{country}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+function PairBody({ question, reveal }: { question: PairQuestion; reveal: boolean }) {
+  return (
+    <>
+      <div className="mt-[34px] flex min-h-[120px] items-center justify-between gap-[40px]">
+        <h2 className="font-display text-[46px] font-bold leading-[1.12] tracking-tight">
+          {question.text}
+        </h2>
+        {reveal && (
+          <div
+            data-testid="answer"
+            className="answer-pop shrink-0 rounded-3xl bg-primary px-[40px] py-[18px] text-primary-foreground"
+          >
+            <p className="font-display text-[22px] font-semibold uppercase tracking-[0.25em]">
+              Válasz
+            </p>
+            <p className="font-display text-[54px] font-extrabold leading-[1.05]">
+              {question.answer}
+            </p>
+          </div>
+        )}
+      </div>
+      <div className="mt-auto grid grid-cols-[600px_minmax(0,1fr)] gap-[40px]">
+        <PairFigure
+          image={question.celebrity.image}
+          name={question.celebrity.name}
+          country={question.celebrity.country}
+          reveal={reveal}
+          position="object-[center_25%]"
+        />
+        <PairFigure
+          image={question.place.image}
+          name={question.place.name}
+          country={question.place.country}
+          reveal={reveal}
+          position="object-[center_40%]"
+        />
+      </div>
+    </>
   );
 }

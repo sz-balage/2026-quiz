@@ -1,12 +1,48 @@
+import aotWalls from "@/assets/aot-walls.jpg.asset.json";
+import atomium from "@/assets/atomium.jpg.asset.json";
+import bran from "@/assets/bran.jpg.asset.json";
+import carlsen from "@/assets/carlsen.jpg.asset.json";
+import dali from "@/assets/dali.jpg.asset.json";
+import doncic from "@/assets/doncic.jpg.asset.json";
 import doomsdayStream from "@/assets/doomsday-stream.png.asset.json";
+import genghis from "@/assets/genghis.jpg.asset.json";
+import keanu from "@/assets/keanu.jpg.asset.json";
+import mercury from "@/assets/mercury.jpg.asset.json";
+import minimap from "@/assets/minimap.png.asset.json";
+import petra from "@/assets/petra.jpg.asset.json";
+import tableMountain from "@/assets/table.jpg.asset.json";
 
-export type Question = {
+/** `contain` shows the whole picture instead of cropping it to the frame. */
+export type QuizImage = { url: string; alt: string; contain?: boolean };
+
+/** Four options, one correct. */
+export type ChoiceQuestion = {
+  kind: "choice";
   text: string;
   options: [string, string, string, string];
   /** Index of the correct option (0 = A, 3 = D). */
   correct: 0 | 1 | 2 | 3;
-  image?: { url: string; alt: string };
+  image?: QuizImage;
 };
+
+/** Open-ended: the answer is shown only on the reveal slide. */
+export type OpenQuestion = {
+  kind: "open";
+  text: string;
+  answer: string;
+  image?: QuizImage;
+};
+
+/** Celebrity + landmark: name the countries bordering both of their countries. */
+export type PairQuestion = {
+  kind: "pair";
+  text: string;
+  celebrity: { name: string; country: string; image: QuizImage };
+  place: { name: string; country: string; image: QuizImage };
+  answer: string;
+};
+
+export type Question = ChoiceQuestion | OpenQuestion | PairQuestion;
 
 export type Block = {
   number: string;
@@ -25,6 +61,9 @@ export const gameRules = [
   "Döntetlennél végső tipp dönt",
 ];
 
+const pairText =
+  "Mely ország(ok) szomszédos(ak) a híresség szülőhazájával és a helyszín országával is?";
+
 export const blocks: Block[] = [
   {
     number: "01",
@@ -33,21 +72,25 @@ export const blocks: Block[] = [
     rules: ["10 kérdés", "4 válaszlehetőség", "1 helyes válasz", "Helyes válaszonként 1 pont"],
     questions: [
       {
+        kind: "choice",
         text: "A dupla kiszállós (double out) dartsban melyik a legkisebb háromjegyű pontszám, amelyből nem lehet 3 nyíllal kiszállni?",
         options: ["129", "149", "159", "169"],
         correct: 2,
       },
       {
+        kind: "choice",
         text: "Mi a neve annak a bolygónak Christopher Nolan Interstellar c. filmjében, ahol az idő rendkívül lassan telik a Földhöz képest?",
         options: ["Mann bolygója", "Edmunds bolygója", "Miller bolygója", "Gargantua"],
         correct: 2,
       },
       {
-        text: "Melyik producer használta fel Homelander The Boys című sorozatból származó beszédét az egyik saját albumának nyitányában?",
+        kind: "choice",
+        text: "Melyik producer használta fel Homelander The Boys című sorozatból származó beszédét az egyik saját albumának nyitó dalában?",
         options: ["Kanye West", "Metro Boomin", "DJ Khaled", "Dr. Dre"],
         correct: 1,
       },
       {
+        kind: "choice",
         text: "Melyik streamer hihetetlenül kínos élő közvetítése terjedt el az interneten, amit az „Avengers: Doomsday” szereplőgárdájával készített?",
         options: ["IShowSpeed", "Kai Cenat", "N3on", "MrBeast"],
         correct: 1,
@@ -57,19 +100,134 @@ export const blocks: Block[] = [
         },
       },
       {
+        kind: "choice",
         text: "Melyik híresség adta össze Taylor Swiftet és Travis Kelce-t az esküvőjükön?",
         options: ["Jimmy Fallon", "Ed Sheeran", "Ryan Reynolds", "Adam Sandler"],
         correct: 3,
       },
       {
+        kind: "choice",
         text: "Mi volt a neve az idei Spotify Wrapped új funkciójának, amely egy másik országból származó, hozzád hasonló zenei ízlésű felhasználóval párosított össze?",
         options: ["Sound Soulmate", "Audio Twin", "Listening Match", "Music Twin"],
         correct: 1,
       },
       {
+        kind: "choice",
         text: "Melyik brit zenekarról készült 2026-ban a Don't Look Back in Anger című dokumentumfilm, amely a zenekar tagjainak újraegyesülését és visszatérő turnéját mutatja be?",
         options: ["Blur", "Oasis", "Radiohead", "Arctic Monkeys"],
         correct: 1,
+      },
+      {
+        kind: "choice",
+        text: "Az Attack on Titan c. anime világában melyik fal található a három nagy fal közül a legkülső pozícióban?",
+        options: ["Wall Rose", "Wall Fritz", "Wall Sina", "Wall Maria"],
+        correct: 3,
+        image: { url: aotWalls.url, alt: "Három koncentrikus fal felülnézetből" },
+      },
+    ],
+  },
+  {
+    number: "03",
+    name: "Celebföldrajz",
+    points: 10,
+    rules: ["Balra egy híresség, jobbra egy helyszín", "Melyik ország szomszédos mindkettővel?", "Feladványonként 2 pont"],
+    questions: [
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Luka Dončić", country: "Szlovénia", image: { url: doncic.url, alt: "Egy híresség portréja" } },
+        place: { name: "Törcsvári („Drakula”) kastély", country: "Románia", image: { url: bran.url, alt: "Egy kastély egy erdős dombon" } },
+        answer: "Magyarország",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Salvador Dalí", country: "Spanyolország", image: { url: dali.url, alt: "Egy híresség portréja" } },
+        place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium.url, alt: "Egy gömbökből álló építmény", contain: true } },
+        answer: "Franciaország",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Keanu Reeves", country: "Libanon", image: { url: keanu.url, alt: "Egy híresség portréja" } },
+        place: { name: "Petra", country: "Jordánia", image: { url: petra.url, alt: "Sziklába vájt épület" } },
+        answer: "Szíria, Izrael",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Magnus Carlsen", country: "Norvégia", image: { url: carlsen.url, alt: "Egy híresség portréja" } },
+        place: { name: "Dzsingisz kán lovasszobra", country: "Mongólia", image: { url: genghis.url, alt: "Egy óriási lovasszobor" } },
+        answer: "Oroszország",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Freddie Mercury", country: "Tanzánia", image: { url: mercury.url, alt: "Egy híresség a színpadon" } },
+        place: { name: "Asztal-hegy, Fokváros", country: "Dél-afrikai Köztársaság", image: { url: tableMountain.url, alt: "Egy lapos tetejű hegy a tenger mögött" } },
+        answer: "Mozambik",
+      },
+    ],
+  },
+  {
+    number: "04",
+    name: "Kapcsolat kör",
+    points: 11,
+    rules: ["A válaszok között közös kapcsolat van", "Helyes válaszonként 1 pont", "A kapcsolat megnevezése 2 pont"],
+    questions: [
+      {
+        kind: "open",
+        text: "Melyik faj csontváza – amelyet Barnum „Mr. Bones” Brown fedezett fel 1902-ben – szerepel a kitalált Jurassic Park logójában?",
+        answer: "T. rex",
+      },
+      {
+        kind: "open",
+        text: "1938-ban a seattle-i Mountaineers Club két hegymászója, Lloyd és Mary Anderson lett az 1-es és 2-es számú tagja annak a szövetkezetnek, amely ma már az egész USA-ban jelen van. Mi a neve?",
+        answer: "REI",
+      },
+      {
+        kind: "open",
+        text: "Melyik író regényeiből készült a legtöbb filmadaptáció? Többek között A menekülő ember, A fűnyíróember és A remény rabjai is az ő művéből született.",
+        answer: "Stephen King",
+      },
+      {
+        kind: "open",
+        text: "Melyik előadó albumai a Born to Die, az Ultraviolence és a Norman Fucking Rockwell!?",
+        answer: "Lana Del Rey",
+      },
+      {
+        kind: "open",
+        text: "Hogy hívják Jázmin hercegnő tigrisét a Disney Aladdin című filmjében?",
+        answer: "Rajah",
+      },
+      {
+        kind: "open",
+        text: "Melyik „trombitás zenekarban” játszik George, aki csak ritmusgitározik (minden akkordot ismer), és Harry, aki bármit eljátszik honky-tonk stílusban?",
+        answer: "The Sultans of Swing",
+      },
+      {
+        kind: "open",
+        text: "Mi a kapcsolat az előző 6 válasz között?",
+        answer: "„Király” különböző nyelveken",
+      },
+    ],
+  },
+  {
+    number: "05",
+    name: "Általános kérdések",
+    points: 10,
+    rules: ["Nyílt végű kérdések", "Helyes válaszonként 1 pont"],
+    questions: [
+      {
+        kind: "open",
+        text: "Melyik játék minimapja látható a képen?",
+        answer: "GTA IV",
+        image: { url: minimap.url, alt: "Egy játék kör alakú minimapja" },
+      },
+      {
+        kind: "open",
+        text: "Az Office amerikai változata 2005-ben indult az NBC-n. Melyik pennsylvaniai városban játszódik a sorozat?",
+        answer: "Scranton",
       },
     ],
   },
