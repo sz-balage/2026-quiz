@@ -19,9 +19,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: quizTitle },
-      { name: "description", content: "Kvízest a kari vacsira – 100 pont, feladatblokkok, megoldások." },
+      { name: "description", content: "Szilveszteri kvízest – 100 pont, feladatblokkok, megoldások." },
       { property: "og:title", content: quizTitle },
-      { property: "og:description", content: "Kvízest a kari vacsira – 100 pont, feladatblokkok, megoldások." },
+      { property: "og:description", content: "Szilveszteri kvízest – 100 pont, feladatblokkok, megoldások." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

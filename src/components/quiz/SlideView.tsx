@@ -20,9 +20,9 @@ function TitleSlide() {
   return (
     <div className="stage-glow flex h-full flex-col justify-between p-[110px]">
       <p className="font-display text-[34px] font-semibold uppercase tracking-[0.3em] text-accent">
-        Kari vacsi · kvízest
+        Szilveszter · kvízest
       </p>
-      <h1 className="font-display text-[250px] font-extrabold leading-[0.85] tracking-tight">
+      <h1 className="font-display text-[190px] font-extrabold leading-[0.9] tracking-tight">
         {quizTitle.replace(" 2026", "")}
         <span className="block text-primary">2026</span>
       </h1>

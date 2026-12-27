@@ -16,7 +16,7 @@ export type Block = {
   questions: Question[];
 };
 
-export const quizTitle = "Kari Kvíz 2026";
+export const quizTitle = "Szilveszteri Kvíz 2026";
 
 export const gameRules = [
   "Egymást követő feladatblokkok",
