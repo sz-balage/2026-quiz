@@ -1,23 +1,134 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ChevronLeft, ChevronRight, Maximize } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { z } from "zod";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { SlideView } from "@/components/quiz/SlideView";
+import { blocks, buildSlides, quizTitle } from "@/lib/quiz";
+
+const STAGE_W = 1920;
+const STAGE_H = 1080;
+const slides = buildSlides(blocks);
+
+const searchSchema = z.object({
+  s: z.number().default(0).catch(0),
+});
+
 export const Route = createFileRoute("/")({
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: quizTitle },
+      { name: "description", content: "Kvízest a kari vacsira – 100 pont, feladatblokkok, megoldások." },
+      { property: "og:title", content: quizTitle },
+      { property: "og:description", content: "Kvízest a kari vacsira – 100 pont, feladatblokkok, megoldások." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { s } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const last = slides.length - 1;
+  const current = Math.min(Math.max(Math.round(s), 0), last);
+  const slide = slides[current];
+  const [scale, setScale] = useState<number | null>(null);
+
+  const go = useCallback(
+    (target: number) => {
+      const next = Math.min(Math.max(target, 0), last);
+      void navigate({ to: ".", search: { s: next }, replace: true });
+    },
+    [navigate, last],
+  );
+
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen();
+  }, []);
+
+  useEffect(() => {
+    const fit = () =>
+      setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H));
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) {
+        e.preventDefault();
+        go(current + 1);
+      } else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) {
+        e.preventDefault();
+        go(current - 1);
+      } else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(last);
+      else if (e.key.toLowerCase() === "f") toggleFullscreen();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [current, go, last, toggleFullscreen]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-black">
+      <div
+        data-testid="stage"
+        className="relative shrink-0 overflow-hidden bg-background text-foreground"
+        style={{
+          width: STAGE_W,
+          height: STAGE_H,
+          transform: `scale(${scale ?? 1})`,
+          opacity: scale === null ? 0 : 1,
+        }}
+      >
+        <div key={current} className="slide-in h-full">
+          {slide ? <SlideView slide={slide} /> : null}
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 h-[8px] bg-muted">
+          <div
+            className="h-full bg-primary transition-[width] duration-300"
+            style={{ width: `${(current / last) * 100}%` }}
+          />
+        </div>
+
+        <nav className="absolute bottom-[28px] right-[40px] flex items-center gap-[12px] rounded-full border-2 border-border bg-card/90 p-[8px] text-[26px] opacity-40 transition-opacity hover:opacity-100 focus-within:opacity-100">
+          <button
+            type="button"
+            aria-label="Előző dia"
+            onClick={() => go(current - 1)}
+            disabled={current === 0}
+            className="grid size-[56px] place-items-center rounded-full hover:bg-muted disabled:opacity-30"
+          >
+            <ChevronLeft className="size-[34px]" />
+          </button>
+          <span data-testid="counter" className="min-w-[110px] text-center font-display font-semibold tabular-nums">
+            {current + 1} / {slides.length}
+          </span>
+          <button
+            type="button"
+            aria-label="Következő dia"
+            onClick={() => go(current + 1)}
+            disabled={current === last}
+            className="grid size-[56px] place-items-center rounded-full hover:bg-muted disabled:opacity-30"
+          >
+            <ChevronRight className="size-[34px]" />
+          </button>
+          <button
+            type="button"
+            aria-label="Teljes képernyő"
+            onClick={toggleFullscreen}
+            className="grid size-[56px] place-items-center rounded-full hover:bg-muted"
+          >
+            <Maximize className="size-[28px]" />
+          </button>
+        </nav>
+      </div>
+    </main>
   );
 }

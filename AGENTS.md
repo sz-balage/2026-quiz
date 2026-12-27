@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Quiz structure
+
+- Quiz content (blocks, questions, correct answers) lives as data in `src/lib/quiz.ts`; `buildSlides` derives the slide order from it, and `src/components/quiz/SlideView.tsx` renders each slide kind. Why: new blocks and questions are added without touching navigation.
+- Slides render on a fixed 1920x1080 stage scaled to the window, sized in px. Why: the layout must look identical on any projector.
