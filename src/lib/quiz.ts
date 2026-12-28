@@ -1,8 +1,29 @@
 import deutschPost from "@/assets/deutsch-post.png";
+import aLot from "@/assets/a_lot.mp4";
+import aLotCover from "@/assets/a_lot-cover.jpg";
+import aranybula from "@/assets/aranybula.mp4";
+import charliAudio from "@/assets/charlixcx.mp4";
+import charliCover from "@/assets/charlixcx_albumcover.png";
 import kosaQuote from "@/assets/kosa-quote.mp4";
 import lazarQuote from "@/assets/lazar-quote.mp4";
+import donToliverAudio from "@/assets/dontoliver.mp4";
+import donToliverCover from "@/assets/dontoliver_albumcover.jpg";
+import drakeAudio from "@/assets/drake.mp4";
+import drakeCover from "@/assets/drake_albumcover.jpg";
+import fontainesAudio from "@/assets/fontainesdc.mp4";
+import fontainesCover from "@/assets/fontainesdc_albumcover.jpg";
+import goodBadUglyAudio from "@/assets/joarusszesacsuf.mp4";
+import indianaJonesAudio from "@/assets/indianajones.mp4";
+import oliviaAudio from "@/assets/oliviarodrigo.mp4";
+import oliviaCover from "@/assets/oliviarodrigo_albumcover.png";
 import pocsQuote from "@/assets/pocs-quote.mp4";
+import orbanImage from "@/assets/orban.jpg";
+import rendszerbontoImage from "@/assets/rendszerbonto.jpeg";
+import startingFromZero from "@/assets/startingfromzero.mp4";
 import trumpQuote from "@/assets/trump-quote.mp4";
+import gyongyhajuImage from "@/assets/gyongyhaju.jpg";
+import utahJazzImage from "@/assets/utahjazz.jpg";
+import walesiBardok from "@/assets/walesibardok.mp4";
 import agiaTriada from "@/assets/agia-triada.jpg";
 import aotWalls from "@/assets/aot-walls.jpg";
 import atomium from "@/assets/atomium-wide.jpg";
@@ -28,52 +49,24 @@ import sunnyBeach from "@/assets/sunny-beach-aerial.png";
 import tesla from "@/assets/tesla.jpg";
 import vittoriano from "@/assets/vittoriano.jpg";
 
-export type QuizImage = { url: string; alt: string };
-export type QuizVideo = { url: string; label: string };
-/** One line of an answer breakdown, shown under the answer on the reveal slide. */
-export type AnswerDetail = { word: string; language: string; from: string };
+import type { Block } from "./quiz-types";
 
-/** Four options, one correct. */
-export type ChoiceQuestion = {
-  kind: "choice";
-  text: string;
-  options: [string, string, string, string];
-  /** Index of the correct option (0 = A, 3 = D). */
-  correct: 0 | 1 | 2 | 3;
-  image?: QuizImage;
-};
-
-/** Open-ended: the answer is shown only on the reveal slide. */
-export type OpenQuestion = {
-  kind: "open";
-  text: string;
-  answer: string;
-  image?: QuizImage;
-  video?: QuizVideo;
-  details?: AnswerDetail[];
-  /** Played full screen in the answers pass, between the question again and its answer. */
-  revealVideo?: QuizVideo;
-  /** Shown under the question in the answers pass instead of the written answer. */
-  revealImage?: QuizImage;
-};
-
-/** Celebrity + landmark: name the countries bordering both of their countries. */
-export type PairQuestion = {
-  kind: "pair";
-  text: string;
-  celebrity: { name: string; country: string; image: QuizImage };
-  place: { name: string; country: string; image: QuizImage };
-  answer: string;
-};
-
-export type Question = ChoiceQuestion | OpenQuestion | PairQuestion;
-
-export type Block = {
-  number: string;
-  name: string;
-  points: number;
-  questions: Question[];
-};
+export type {
+  AlbumOrderQuestion,
+  AlbumTrack,
+  AnswerDetail,
+  AnswerPart,
+  Block,
+  ChoiceQuestion,
+  EstimateQuestion,
+  OpenQuestion,
+  PairQuestion,
+  Question,
+  QuizAudio,
+  QuizImage,
+  QuizVideo,
+  WagerQuestion,
+} from "./quiz-types";
 
 export const quizTitle = "Szilveszteri Kvíz 2026";
 
@@ -223,19 +216,22 @@ const blockList: Omit<Block, "number">[] = [
     questions: [
       {
         kind: "open",
-        text: "Ki mondta? „Ilyen mellbőséggel kételkedek benne, hogy valaki kiskorú.”",
+        text: "Ki mondta?",
+        quote: "„Ilyen mellbőséggel kételkedek benne, hogy valaki kiskorú.”",
         answer: "Pócs János",
         revealVideo: { url: pocsQuote, label: "Videó az elhangzott mondatról" },
       },
       {
         kind: "open",
-        text: "Ki mondta? „Megeszik a kutyákat”, „megeszik a macskákat…”",
+        text: "Ki mondta?",
+        quote: "„Megeszik a kutyákat”, „megeszik a macskákat…”",
         answer: "Donald Trump",
         revealVideo: { url: trumpQuote, label: "Videó az elhangzott mondatról" },
       },
       {
         kind: "open",
-        text: "Ki mondta? „Aki erre nem képes, akinek nincs semmije, az annyit is ér.”",
+        text: "Ki mondta?",
+        quote: "„Aki erre nem képes, akinek nincs semmije, az annyit is ér.”",
         answer: "Lázár János",
         revealVideo: { url: lazarQuote, label: "Videó az elhangzott mondatról" },
       },
@@ -247,7 +243,8 @@ const blockList: Omit<Block, "number">[] = [
       },
       {
         kind: "open",
-        text: "Ki mondta? „Próbálja ki, aki nem hisz nekem, igyon meg egy üveg kólát, ki fogja böfögni.”",
+        text: "Ki mondta?",
+        quote: "„Próbálja ki, aki nem hisz nekem, igyon meg egy üveg kólát, ki fogja böfögni.”",
         answer: "Kósa Lajos",
         revealVideo: { url: kosaQuote, label: "Videó az elhangzott mondatról" },
       },
@@ -255,7 +252,7 @@ const blockList: Omit<Block, "number">[] = [
   },
   {
     name: "Kapcsolat kör",
-    points: 11,
+    points: 8,
     questions: [
       {
         kind: "open",
@@ -305,7 +302,7 @@ const blockList: Omit<Block, "number">[] = [
   },
   {
     name: "Általános kérdések",
-    points: 10,
+    points: 8,
     questions: [
       {
         kind: "open",
@@ -350,6 +347,209 @@ const blockList: Omit<Block, "number">[] = [
       },
     ],
   },
+  {
+    name: "Tippelős kör",
+    points: 15,
+    questions: [
+      {
+        kind: "estimate",
+        text: "Hányszor hangzik el az „a lot” kifejezés 21 Savage „a lot” című számában, a háttérválaszokat is beleértve?",
+        answer: "49 alkalommal",
+        audio: {
+          url: aLot,
+          label: "Részlet a 21 Savage „a lot” című számából",
+          cover: { url: aLotCover, alt: "A 21 Savage a lot című számának albumborítója" },
+          displayTitle: "21 SAVAGE · a lot",
+        },
+        scoreRanges: { exact: "49", twoPoints: "47–51", onePoint: "40–58" },
+      },
+      {
+        kind: "estimate",
+        text: "Hány napja született Orbán Viktor?",
+        answer: "23 225 napja",
+        image: { url: orbanImage, alt: "Orbán Viktor" },
+        scoreRanges: { exact: "23 225", twoPoints: "23 125–23 325", onePoint: "22 725–23 725" },
+      },
+      {
+        kind: "estimate",
+        text: "Mennyi a legkevesebb pont, amit egy csapat valaha szerzett egy NBA-döntő mérkőzésén?",
+        answer: "54 pont (Utah Jazz, 1998)",
+        image: { url: utahJazzImage, alt: "Utah Jazz" },
+        scoreRanges: { exact: "54", twoPoints: "52–56", onePoint: "44–64" },
+      },
+      {
+        kind: "estimate",
+        text: "Legalább hány dollár kártérítést követelt Presser Gábor Kanye Westtől a Gyöngyhajú lány engedély nélküli felhasználása miatt?",
+        answer: "2 500 000 dollárt",
+        image: { url: gyongyhajuImage, alt: "Az Omega Gyöngyhajú lány című lemeze" },
+        scoreRanges: {
+          exact: "2 500 000 $",
+          twoPoints: "2 375 000–2 625 000 $",
+          onePoint: "2 000 000–3 000 000 $",
+        },
+      },
+      {
+        kind: "estimate",
+        text: "Hány zenei fellépés szerepelt a 2026. április 10-i Rendszerbontó Nagykoncert programjában a Hősök terén?",
+        answer: "52 fellépés",
+        image: { url: rendszerbontoImage, alt: "A Rendszerbontó Nagykoncert plakátja" },
+        scoreRanges: { exact: "52", twoPoints: "50–54", onePoint: "42–62" },
+      },
+    ],
+  },
+  {
+    name: "Stay Positive",
+    points: 6,
+    questions: [
+      {
+        kind: "choice",
+        hint: "Lobogó",
+        stake: 1,
+        text: "Melyik ország zászlaja egyszínű zöld, közepén egy nagy piros körrel?",
+        options: ["Algéria", "Zaire", "Japán", "Banglades"],
+        correct: 3,
+      },
+      {
+        kind: "choice",
+        hint: "Vallás",
+        stake: 2,
+        text: "Az alábbi diktátorok közül melyik nem volt ateista?",
+        options: ["Joszif Sztálin", "Mao Ce-tung", "Adolf Hitler", "Mindhárom ateista volt"],
+        correct: 2,
+      },
+      {
+        kind: "open",
+        hint: "Gender",
+        stake: 3,
+        text: "Melyik az egyetlen olyan olimpiai sportág, amelyben a nők és a férfiak egyéni szinten is közvetlenül egymás ellen versenyeznek?",
+        answer: "Lovaglás",
+      },
+    ],
+  },
+  {
+    name: "Hangos kérdések",
+    points: 10,
+    questions: [
+      {
+        kind: "open",
+        text: "Ki szavalja, és kinek a versét halljuk?",
+        answer: "Sinkovits Imre szavalja Arany János versét.",
+        answerParts: [
+          { label: "Szavalja", answer: "Sinkovits Imre", points: "0,5 pont" },
+          { label: "A vers szerzője", answer: "Arany János", points: "0,5 pont" },
+        ],
+        audio: { url: walesiBardok, label: "A walesi bárdok versrészlete" },
+      },
+      {
+        kind: "choice",
+        text: "Mikor adták ki a dalban is említett, a magyar nemesség jogait először rögzítő okiratot?",
+        options: ["1456", "1000", "1222", "1526"],
+        correct: 2,
+        points: 1,
+        audio: { url: aranybula, label: "Részlet az Aranybula című dalból" },
+      },
+      {
+        kind: "choice",
+        text: "A dal énekese, Michael McDonald melyik zenekarban szerepelt az 1970-es és 1980-as években?",
+        options: [
+          "Derek and the Dominos",
+          "The Doobie Brothers",
+          "Creedence Clearwater Revival",
+          "KC and the Sunshine Band",
+        ],
+        correct: 1,
+        points: 1,
+        audio: { url: startingFromZero, label: "Részlet a Starting from Zero című dalból" },
+      },
+      {
+        kind: "open",
+        text: "Mi a film címe, és ki alakította benne a „Jó” karaktert?",
+        answer: "A Jó, a Rossz és a Csúf; Clint Eastwood.",
+        answerParts: [
+          { label: "A film címe", answer: "A Jó, a Rossz és a Csúf", points: "0,5 pont" },
+          { label: "A „Jó” szerepében", answer: "Clint Eastwood", points: "0,5 pont" },
+        ],
+        audio: { url: goodBadUglyAudio, label: "Részlet A Jó, a Rossz és a Csúf filmzenéjéből" },
+      },
+      {
+        kind: "open",
+        text: "Mi a film címe, és ki a zeneszerzője?",
+        answer: "Indiana Jones; John Williams.",
+        answerParts: [
+          { label: "A film címe", answer: "Indiana Jones", points: "0,5 pont" },
+          { label: "A zeneszerző", answer: "John Williams", points: "0,5 pont" },
+        ],
+        audio: { url: indianaJonesAudio, label: "Részlet az Indiana Jones filmzenéjéből" },
+      },
+      {
+        kind: "album-order",
+        text: "Az A–E jelű dalrészletek öt 2026-os albumról szólnak. Tegyétek az albumokat megjelenés szerint időrendbe, majd nevezzétek meg az előadót és az album címét!",
+        tracks: [
+          {
+            letter: "A",
+            songTitle: "Japan",
+            artist: "Fontaines D.C.",
+            album: "Dopamine Chamber",
+            releaseDate: "2026. október 12.",
+            releaseOrder: 4,
+            audio: { url: fontainesAudio, label: "A betűjelű dalrészlet" },
+            cover: { url: fontainesCover, alt: "A Dopamine Chamber albumborítója" },
+          },
+          {
+            letter: "B",
+            songTitle: "Whisper My Name",
+            artist: "Drake",
+            album: "ICEMAN",
+            releaseDate: "2026. május 15.",
+            releaseOrder: 1,
+            audio: { url: drakeAudio, label: "B betűjelű dalrészlet" },
+            cover: { url: drakeCover, alt: "Az ICEMAN albumborítója" },
+          },
+          {
+            letter: "C",
+            songTitle: "Vogue",
+            artist: "Don Toliver",
+            album: "NITROUS",
+            releaseDate: "2026. december 4.",
+            releaseOrder: 5,
+            audio: { url: donToliverAudio, label: "C betűjelű dalrészlet" },
+            cover: { url: donToliverCover, alt: "A NITROUS albumborítója" },
+          },
+          {
+            letter: "D",
+            songTitle: "The Cure",
+            artist: "Olivia Rodrigo",
+            album: "You Seem Pretty Sad for a Girl So in Love",
+            releaseDate: "2026. június 12.",
+            releaseOrder: 2,
+            audio: { url: oliviaAudio, label: "D betűjelű dalrészlet" },
+            cover: { url: oliviaCover, alt: "A You Seem Pretty Sad for a Girl So in Love albumborítója" },
+          },
+          {
+            letter: "E",
+            songTitle: "SS26",
+            artist: "Charli XCX",
+            album: "Music, Fashion, Film",
+            releaseDate: "2026. július 24.",
+            releaseOrder: 3,
+            audio: { url: charliAudio, label: "E betűjelű dalrészlet" },
+            cover: { url: charliCover, alt: "A Music, Fashion, Film albumborítója" },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: "Záró bónuszkérdés",
+    points: 3,
+    questions: [
+      {
+        kind: "wager",
+        text: "Mi a Szaturnusz legnagyobb holdjának neve?",
+        answer: "Titán",
+      },
+    ],
+  },
 ];
 
 export const blocks: Block[] = blockList.map((block, i) => ({
@@ -357,36 +557,5 @@ export const blocks: Block[] = blockList.map((block, i) => ({
   number: String(i + 1).padStart(2, "0"),
 }));
 
-export type Slide =
-  | { kind: "title" }
-  | { kind: "block"; block: Block }
-  | { kind: "answers"; block: Block }
-  | { kind: "video"; block: Block; video: QuizVideo }
-  | { kind: "question"; block: Block; question: Question; index: number; reveal: boolean };
-
-/**
- * Each block: intro, every question, a divider, then every question again with the answer shown.
- * A question with a video gets the video on a slide of its own right before it, in the first pass only.
- * A question with a reveal video shows again unanswered in the answers pass, then the video, then the answer.
- */
-export function buildSlides(source: Block[]): Slide[] {
-  const slides: Slide[] = [{ kind: "title" }];
-  for (const block of source) {
-    slides.push({ kind: "block", block });
-    block.questions.forEach((question, index) => {
-      if (question.kind === "open" && question.video) {
-        slides.push({ kind: "video", block, video: question.video });
-      }
-      slides.push({ kind: "question", block, question, index, reveal: false });
-    });
-    slides.push({ kind: "answers", block });
-    block.questions.forEach((question, index) => {
-      if (question.kind === "open" && question.revealVideo) {
-        slides.push({ kind: "question", block, question, index, reveal: false });
-        slides.push({ kind: "video", block, video: question.revealVideo });
-      }
-      slides.push({ kind: "question", block, question, index, reveal: true });
-    });
-  }
-  return slides;
-}
+export { buildSlides } from "./quiz-slides";
+export type { Slide } from "./quiz-slides";

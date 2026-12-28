@@ -188,6 +188,28 @@
   to { transform: scale(1); }
 }
 
+.audio-wave-bar {
+  width: 10px;
+  border-radius: 9999px;
+  background: var(--primary);
+  transform: scaleY(0.35);
+  animation: audio-wave 620ms ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.audio-wave-bar.is-playing {
+  animation-play-state: running;
+}
+
+@keyframes audio-wave {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-in, .answer-pop { animation: none; }
 }

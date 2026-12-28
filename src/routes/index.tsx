@@ -46,14 +46,16 @@ function Index() {
   );
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const isVideo = slide?.kind === "video";
+  const isAudio = slide?.kind === "audio";
 
-  /** On a video slide the first press starts the video; any other press moves on. */
+  /** On a media slide the first press starts playback; any other press moves on. */
   const forward = useCallback(() => {
-    const video = videoRef.current;
-    if (isVideo && video && video.paused && !video.ended) void video.play();
+    const media = isVideo ? videoRef.current : isAudio ? audioRef.current : null;
+    if (media && media.paused && !media.ended) void media.play();
     else go(current + 1);
-  }, [isVideo, go, current]);
+  }, [isVideo, isAudio, go, current]);
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -98,7 +100,12 @@ function Index() {
       >
         <div key={current} className="slide-in h-full">
           {slide ? (
-            <SlideView slide={slide} videoRef={videoRef} onVideoEnded={() => go(current + 1)} />
+            <SlideView
+              slide={slide}
+              videoRef={videoRef}
+              audioRef={audioRef}
+              onVideoEnded={() => go(current + 1)}
+            />
           ) : null}
         </div>
 

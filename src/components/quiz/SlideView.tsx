@@ -1,16 +1,18 @@
-import { Play } from "lucide-react";
-import { useState, type RefObject } from "react";
+import type { RefObject } from "react";
+
+import { AlbumOrderBody, AudioSlide, HintSlide, VideoSlide } from "./MediaSlides";
 
 import {
   quizTitle,
   type Block,
   type ChoiceQuestion,
+  type EstimateQuestion,
   type OpenQuestion,
   type PairQuestion,
   type QuizImage,
-  type QuizVideo,
   type Question,
   type Slide,
+  type WagerQuestion,
 } from "@/lib/quiz";
 
 const letters = ["A", "B", "C", "D"] as const;
@@ -18,15 +20,23 @@ const letters = ["A", "B", "C", "D"] as const;
 export function SlideView({
   slide,
   videoRef,
+  audioRef,
   onVideoEnded,
 }: {
   slide: Slide;
   videoRef: RefObject<HTMLVideoElement | null>;
+  audioRef: RefObject<HTMLAudioElement | null>;
   onVideoEnded: () => void;
 }) {
   if (slide.kind === "title") return <TitleSlide />;
   if (slide.kind === "video") {
     return <VideoSlide video={slide.video} videoRef={videoRef} onEnded={onVideoEnded} />;
+  }
+  if (slide.kind === "audio") {
+    return <AudioSlide audio={slide.audio} audioRef={audioRef} onEnded={onVideoEnded} />;
+  }
+  if (slide.kind === "hint") {
+    return <HintSlide hint={slide.hint} stake={slide.stake} />;
   }
   if (slide.kind === "block") return <BlockSlide block={slide.block} />;
   if (slide.kind === "answers") return <AnswersSlide block={slide.block} />;
@@ -41,41 +51,6 @@ export function SlideView({
 }
 
 /** The video alone, filling the stage: it waits for a key press to start and reports when it ends. */
-function VideoSlide({
-  video,
-  videoRef,
-  onEnded,
-}: {
-  video: QuizVideo;
-  videoRef: RefObject<HTMLVideoElement | null>;
-  onEnded: () => void;
-}) {
-  const [started, setStarted] = useState(false);
-  return (
-    <div className="relative h-full bg-black">
-      <video
-        ref={videoRef}
-        data-testid="scene-video"
-        src={video.url}
-        aria-label={video.label}
-        preload="auto"
-        playsInline
-        onPlay={() => setStarted(true)}
-        onEnded={onEnded}
-        className="h-full w-full object-contain"
-      />
-      {!started && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center">
-          <span className="flex items-center gap-[24px] rounded-full bg-primary px-[48px] py-[24px] font-display text-[44px] font-bold text-primary-foreground">
-            <Play className="size-[48px] fill-current" />
-            Szóköz: indítás
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function TitleSlide() {
   return (
     <div className="stage-glow flex h-full flex-col justify-center gap-[50px] p-[110px]">
@@ -149,15 +124,32 @@ function QuestionSlide({
             </span>
           )}
           <span className="text-primary">
-            {index + 1}. kérdés / {block.questions.length}
+            {getQuestionNumber(block, question, index)}
           </span>
         </span>
       </header>
       {question.kind === "choice" && <ChoiceBody question={question} reveal={reveal} />}
       {question.kind === "open" && <OpenBody question={question} reveal={reveal} />}
       {question.kind === "pair" && <PairBody question={question} reveal={reveal} />}
+      {question.kind === "estimate" && <EstimateBody question={question} reveal={reveal} />}
+      {question.kind === "album-order" && <AlbumOrderBody question={question} reveal={reveal} />}
+      {question.kind === "wager" && <WagerBody question={question} reveal={reveal} />}
     </div>
   );
+}
+
+function getQuestionNumber(block: Block, question: Question, index: number) {
+  const slotsBefore = block.questions.slice(0, index).reduce(
+    (total, item) => total + (item.kind === "album-order" ? item.tracks.length : 1),
+    0,
+  );
+  const first = slotsBefore + 1;
+  const last = first + (question.kind === "album-order" ? question.tracks.length - 1 : 0);
+  const total = block.questions.reduce(
+    (count, item) => count + (item.kind === "album-order" ? item.tracks.length : 1),
+    0,
+  );
+  return first === last ? `${first}. kérdés / ${total}` : `${first}–${last}. kérdés / ${total}`;
 }
 
 function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: boolean }) {
@@ -201,6 +193,9 @@ function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: bo
       >
         {question.text}
       </h2>
+      {reveal && question.points && (
+        <p className="mt-[14px] text-[24px] font-semibold text-accent">{question.points} pont</p>
+      )}
       <div className="mt-auto">
         {question.image ? (
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-[50px]">
@@ -237,13 +232,36 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
     <>
       <h2
         className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
-          long || question.image || question.video ? "text-[60px]" : "text-[72px]"
+          long || question.image || question.video || question.stake ? "text-[60px]" : "text-[72px]"
         }`}
       >
         {question.text}
+        {question.quote && (
+          <span className="mt-[18px] block text-[48px] font-medium italic leading-[1.14]">
+            {question.quote}
+          </span>
+        )}
       </h2>
       <div className="mt-auto">
-        {question.image ? (
+        {question.answerParts ? (
+          reveal && (
+            <div className="grid grid-cols-2 gap-[28px]">
+              {question.answerParts.map((part) => (
+                <div
+                  key={part.label}
+                  className="rounded-3xl border-2 border-border bg-card px-[32px] py-[24px]"
+                >
+                  <p className="font-display text-[24px] font-semibold uppercase tracking-[0.16em] text-accent">
+                    {part.label} · {part.points}
+                  </p>
+                  <p className="mt-[10px] font-display text-[54px] font-extrabold leading-tight text-primary">
+                    {part.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )
+        ) : question.image ? (
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
             <img
               src={question.image.url}
@@ -298,6 +316,85 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
           )
         )}
       </div>
+    </>
+  );
+}
+
+function EstimateBody({ question, reveal }: { question: EstimateQuestion; reveal: boolean }) {
+  return (
+    <>
+      <h2 className="mt-[50px] font-display text-[60px] font-bold leading-[1.12] tracking-tight">
+        {question.text}
+      </h2>
+      <div
+        className={`mt-auto flex items-end gap-[50px] ${
+          question.image ? "justify-between" : "justify-center"
+        }`}
+      >
+        {question.image && (
+          <img
+            src={question.image.url}
+            alt={question.image.alt}
+            className="h-[500px] max-w-[820px] rounded-3xl border-2 border-border bg-black object-contain"
+          />
+        )}
+        {reveal && (
+          <div className="w-[820px] shrink-0">
+            <AnswerCard answer={question.answer} />
+            <div className="mt-[20px] grid grid-cols-3 gap-[12px]">
+              <ScoreRange label="3 pont (pontos)" value={question.scoreRanges.exact} />
+              <ScoreRange label="2 pont" value={question.scoreRanges.twoPoints} />
+              <ScoreRange label="1 pont" value={question.scoreRanges.onePoint} />
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function ScoreRange({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-0 rounded-2xl border-2 border-border bg-card px-[12px] py-[14px] text-center">
+      <p className="font-display text-[20px] font-semibold leading-tight text-accent">{label}</p>
+      <p className="mt-[8px] text-[24px] font-bold leading-tight">{value}</p>
+    </div>
+  );
+}
+
+function WagerBody({ question, reveal }: { question: WagerQuestion; reveal: boolean }) {
+  return (
+    <>
+      <h2 className="mt-[50px] font-display text-[68px] font-bold leading-[1.12] tracking-tight">
+        {question.text}
+      </h2>
+      {reveal ? (
+        <div className="mt-auto">
+          <AnswerCard answer={question.answer} />
+          <p className="mt-[24px] text-[30px] font-semibold text-accent">
+            Helyes válasz: +a választott tét · hibás válasz: −a választott tét
+          </p>
+        </div>
+      ) : (
+        <div className="mt-auto text-center">
+          <p className="font-display text-[38px] font-semibold uppercase tracking-[0.18em] text-accent">
+            Válasszatok tétet a válasz előtt
+          </p>
+          <div className="mt-[28px] grid grid-cols-3 gap-[24px]">
+            {[1, 2, 3].map((stake) => (
+              <div
+                key={stake}
+                className="rounded-3xl border-2 border-border bg-card px-[30px] py-[24px]"
+              >
+                <p className="font-display text-[72px] font-extrabold leading-none text-primary">
+                  {stake} pont
+                </p>
+                <p className="mt-[14px] text-[28px] font-semibold">Helyes: +{stake} · Hibás: −{stake}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </>
   );
 }
