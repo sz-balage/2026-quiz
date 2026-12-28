@@ -57,7 +57,6 @@ function VideoSlide({
         ref={videoRef}
         data-testid="scene-video"
         src={video.url}
-        poster={video.poster}
         aria-label={video.label}
         preload="auto"
         playsInline
@@ -266,7 +265,6 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
             <video
               src={question.video.url}
-              poster={question.video.poster}
               aria-label={question.video.label}
               controls
               preload="metadata"

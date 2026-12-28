@@ -1,40 +1,35 @@
-import deutschPost from "@/assets/deutsch-post.png.asset.json";
-import kosaPoster from "@/assets/kosa-poster.jpg.asset.json";
-import kosaQuote from "@/assets/kosa-quote.mp4.asset.json";
-import lazarPoster from "@/assets/lazar-poster.jpg.asset.json";
-import lazarQuote from "@/assets/lazar-quote.mp4.asset.json";
-import pocsPoster from "@/assets/pocs-poster.jpg.asset.json";
-import pocsQuote from "@/assets/pocs-quote.mp4.asset.json";
-import trumpPoster from "@/assets/trump-poster.jpg.asset.json";
-import trumpQuote from "@/assets/trump-quote.mp4.asset.json";
-import agiaTriada from "@/assets/agia-triada.jpg.asset.json";
-import aotWalls from "@/assets/aot-walls.jpg.asset.json";
-import atomium from "@/assets/atomium-wide.jpg.asset.json";
-import capeTown from "@/assets/cape-town.jpg.asset.json";
-import bran from "@/assets/bran.jpg.asset.json";
-import carlsen from "@/assets/carlsen.jpg.asset.json";
-import dali from "@/assets/dali.jpg.asset.json";
-import doncic from "@/assets/doncic.jpg.asset.json";
-import doomsdayStream from "@/assets/doomsday-stream.png.asset.json";
-import gta6Poster from "@/assets/gta6-poster.jpg.asset.json";
-import gta6Scene from "@/assets/gta6-scene.mp4.asset.json";
-import genghis from "@/assets/genghis.jpg.asset.json";
-import houdini from "@/assets/houdini.jpg.asset.json";
-import kimJongIl from "@/assets/kim-jong-il.jpg.asset.json";
-import machuPicchu from "@/assets/machu-picchu.jpg.asset.json";
-import maduro from "@/assets/maduro.jpg.asset.json";
-import keanu from "@/assets/keanu.jpg.asset.json";
-import mercury from "@/assets/mercury.jpg.asset.json";
-import minimap from "@/assets/minimap.png.asset.json";
-import petra from "@/assets/petra.jpg.asset.json";
-import ritaOra from "@/assets/rita-ora.jpg.asset.json";
-import saintPetersburg from "@/assets/peterhof.png.asset.json";
-import sunnyBeach from "@/assets/sunny-beach-aerial.png.asset.json";
-import tesla from "@/assets/tesla.jpg.asset.json";
-import vittoriano from "@/assets/vittoriano.jpg.asset.json";
+import deutschPost from "@/assets/deutsch-post.png";
+import kosaQuote from "@/assets/kosa-quote.mp4";
+import lazarQuote from "@/assets/lazar-quote.mp4";
+import pocsQuote from "@/assets/pocs-quote.mp4";
+import trumpQuote from "@/assets/trump-quote.mp4";
+import agiaTriada from "@/assets/agia-triada.jpg";
+import aotWalls from "@/assets/aot-walls.jpg";
+import atomium from "@/assets/atomium-wide.jpg";
+import capeTown from "@/assets/cape-town.jpg";
+import bran from "@/assets/bran.jpg";
+import carlsen from "@/assets/carlsen.jpg";
+import dali from "@/assets/dali.jpg";
+import doncic from "@/assets/doncic.jpg";
+import doomsdayStream from "@/assets/doomsday-stream.webp";
+import gta6Scene from "@/assets/gta6-scene.mp4";
+import genghis from "@/assets/genghis.jpg";
+import houdini from "@/assets/houdini.jpg";
+import kimJongIl from "@/assets/kim-jong-il.jpg";
+import machuPicchu from "@/assets/machu-picchu.jpg";
+import maduro from "@/assets/maduro.jpg";
+import keanu from "@/assets/keanu.jpg";
+import mercury from "@/assets/mercury.jpg";
+import minimap from "@/assets/minimap.png";
+import petra from "@/assets/petra.jpg";
+import ritaOra from "@/assets/rita-ora.jpg";
+import saintPetersburg from "@/assets/peterhof.png";
+import sunnyBeach from "@/assets/sunny-beach-aerial.png";
+import tesla from "@/assets/tesla.jpg";
+import vittoriano from "@/assets/vittoriano.jpg";
 
 export type QuizImage = { url: string; alt: string };
-export type QuizVideo = { url: string; poster: string; label: string };
+export type QuizVideo = { url: string; label: string };
 /** One line of an answer breakdown, shown under the answer on the reveal slide. */
 export type AnswerDetail = { word: string; language: string; from: string };
 
@@ -115,7 +110,7 @@ const blockList: Omit<Block, "number">[] = [
         options: ["IShowSpeed", "Kai Cenat", "N3on", "MrBeast"],
         correct: 1,
         image: {
-          url: doomsdayStream.url,
+          url: doomsdayStream,
           alt: "Az Avengers: Doomsday szereplői egy élő közvetítésen, a streamer kitakarva",
         },
       },
@@ -142,7 +137,7 @@ const blockList: Omit<Block, "number">[] = [
         text: "Az Attack on Titan c. anime világában melyik fal található a három nagy fal közül a legkülső pozícióban?",
         options: ["Wall Rose", "Wall Fritz", "Wall Sina", "Wall Maria"],
         correct: 3,
-        image: { url: aotWalls.url, alt: "Három koncentrikus fal felülnézetből" },
+        image: { url: aotWalls, alt: "Három koncentrikus fal felülnézetből" },
       },
     ],
   },
@@ -153,71 +148,71 @@ const blockList: Omit<Block, "number">[] = [
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Luka Dončić", country: "Szlovénia", image: { url: doncic.url, alt: "Egy híresség portréja" } },
-        place: { name: "Törcsvári („Drakula”) kastély", country: "Románia", image: { url: bran.url, alt: "Egy kastély egy erdős dombon" } },
+        celebrity: { name: "Luka Dončić", country: "Szlovénia", image: { url: doncic, alt: "Egy híresség portréja" } },
+        place: { name: "Törcsvári („Drakula”) kastély", country: "Románia", image: { url: bran, alt: "Egy kastély egy erdős dombon" } },
         answer: "Magyarország",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Salvador Dalí", country: "Spanyolország", image: { url: dali.url, alt: "Egy híresség portréja" } },
-        place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium.url, alt: "Egy gömbökből álló építmény" } },
+        celebrity: { name: "Salvador Dalí", country: "Spanyolország", image: { url: dali, alt: "Egy híresség portréja" } },
+        place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium, alt: "Egy gömbökből álló építmény" } },
         answer: "Franciaország",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Keanu Reeves", country: "Libanon", image: { url: keanu.url, alt: "Egy híresség portréja" } },
-        place: { name: "Petra", country: "Jordánia", image: { url: petra.url, alt: "Sziklába vájt épület" } },
+        celebrity: { name: "Keanu Reeves", country: "Libanon", image: { url: keanu, alt: "Egy híresség portréja" } },
+        place: { name: "Petra", country: "Jordánia", image: { url: petra, alt: "Sziklába vájt épület" } },
         answer: "Szíria, Izrael",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Magnus Carlsen", country: "Norvégia", image: { url: carlsen.url, alt: "Egy híresség portréja" } },
-        place: { name: "Dzsingisz kán lovasszobra", country: "Mongólia", image: { url: genghis.url, alt: "Egy óriási lovasszobor" } },
+        celebrity: { name: "Magnus Carlsen", country: "Norvégia", image: { url: carlsen, alt: "Egy híresség portréja" } },
+        place: { name: "Dzsingisz kán lovasszobra", country: "Mongólia", image: { url: genghis, alt: "Egy óriási lovasszobor" } },
         answer: "Oroszország",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Freddie Mercury", country: "Tanzánia", image: { url: mercury.url, alt: "Egy híresség a színpadon" } },
-        place: { name: "Fokváros", country: "Dél-afrikai Köztársaság", image: { url: capeTown.url, alt: "Egy nagyváros felhőkarcolói és kikötője felülről" } },
+        celebrity: { name: "Freddie Mercury", country: "Tanzánia", image: { url: mercury, alt: "Egy híresség a színpadon" } },
+        place: { name: "Fokváros", country: "Dél-afrikai Köztársaság", image: { url: capeTown, alt: "Egy nagyváros felhőkarcolói és kikötője felülről" } },
         answer: "Mozambik",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Nikola Tesla", country: "Horvátország", image: { url: tesla.url, alt: "Egy híresség portréja" } },
-        place: { name: "Il Vittoriano (Viktor Emánuel-emlékmű)", country: "Olaszország", image: { url: vittoriano.url, alt: "Egy fehér márvány emlékmű oszlopsorral" } },
+        celebrity: { name: "Nikola Tesla", country: "Horvátország", image: { url: tesla, alt: "Egy híresség portréja" } },
+        place: { name: "Il Vittoriano (Viktor Emánuel-emlékmű)", country: "Olaszország", image: { url: vittoriano, alt: "Egy fehér márvány emlékmű oszlopsorral" } },
         answer: "Szlovénia",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Kim Dzsongil", country: "Észak-Korea", image: { url: kimJongIl.url, alt: "Egy híresség portréja" } },
-        place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg.url, alt: "Egy sárga palota aranyszobros szökőkútsorral" } },
+        celebrity: { name: "Kim Dzsongil", country: "Észak-Korea", image: { url: kimJongIl, alt: "Egy híresség portréja" } },
+        place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg, alt: "Egy sárga palota aranyszobros szökőkútsorral" } },
         answer: "Kína",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Nicolás Maduro", country: "Venezuela", image: { url: maduro.url, alt: "Egy híresség portréja" } },
-        place: { name: "Machu Picchu", country: "Peru", image: { url: machuPicchu.url, alt: "Romváros egy hegygerincen" } },
+        celebrity: { name: "Nicolás Maduro", country: "Venezuela", image: { url: maduro, alt: "Egy híresség portréja" } },
+        place: { name: "Machu Picchu", country: "Peru", image: { url: machuPicchu, alt: "Romváros egy hegygerincen" } },
         answer: "Kolumbia, Brazília",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Rita Ora", country: "Koszovó", image: { url: ritaOra.url, alt: "Egy híresség portréja" } },
-        place: { name: "Szentháromság-kolostor (Agia Triada)", country: "Görögország", image: { url: agiaTriada.url, alt: "Kolostor egy sziklaszirt tetején" } },
+        celebrity: { name: "Rita Ora", country: "Koszovó", image: { url: ritaOra, alt: "Egy híresség portréja" } },
+        place: { name: "Szentháromság-kolostor (Agia Triada)", country: "Görögország", image: { url: agiaTriada, alt: "Kolostor egy sziklaszirt tetején" } },
         answer: "Albánia, Észak-Macedónia",
       },
       {
         kind: "pair",
         text: pairText,
-        celebrity: { name: "Harry Houdini", country: "Magyarország", image: { url: houdini.url, alt: "Egy híresség portréja" } },
-        place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach.url, alt: "Tengerparti üdülőváros szállodái és strandja felülről" } },
+        celebrity: { name: "Harry Houdini", country: "Magyarország", image: { url: houdini, alt: "Egy híresség portréja" } },
+        place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach, alt: "Tengerparti üdülőváros szállodái és strandja felülről" } },
         answer: "Románia, Szerbia",
       },
     ],
@@ -230,31 +225,31 @@ const blockList: Omit<Block, "number">[] = [
         kind: "open",
         text: "Ki mondta? „Ilyen mellbőséggel kételkedek benne, hogy valaki kiskorú.”",
         answer: "Pócs János",
-        revealVideo: { url: pocsQuote.url, poster: pocsPoster.url, label: "Videó az elhangzott mondatról" },
+        revealVideo: { url: pocsQuote, label: "Videó az elhangzott mondatról" },
       },
       {
         kind: "open",
         text: "Ki mondta? „Megeszik a kutyákat”, „megeszik a macskákat…”",
         answer: "Donald Trump",
-        revealVideo: { url: trumpQuote.url, poster: trumpPoster.url, label: "Videó az elhangzott mondatról" },
+        revealVideo: { url: trumpQuote, label: "Videó az elhangzott mondatról" },
       },
       {
         kind: "open",
         text: "Ki mondta? „Aki erre nem képes, akinek nincs semmije, az annyit is ér.”",
         answer: "Lázár János",
-        revealVideo: { url: lazarQuote.url, poster: lazarPoster.url, label: "Videó az elhangzott mondatról" },
+        revealVideo: { url: lazarQuote, label: "Videó az elhangzott mondatról" },
       },
       {
         kind: "open",
-        text: "Ki írta? „Ennyi.”",
+        text: "Ki mondta? „Ennyi.”",
         answer: "Deutsch Tamás",
-        revealImage: { url: deutschPost.url, alt: "Deutsch Tamás Facebook-posztja: „Ennyi.”" },
+        revealImage: { url: deutschPost, alt: "Deutsch Tamás Facebook-posztja: „Ennyi.”" },
       },
       {
         kind: "open",
         text: "Ki mondta? „Próbálja ki, aki nem hisz nekem, igyon meg egy üveg kólát, ki fogja böfögni.”",
         answer: "Kósa Lajos",
-        revealVideo: { url: kosaQuote.url, poster: kosaPoster.url, label: "Videó az elhangzott mondatról" },
+        revealVideo: { url: kosaQuote, label: "Videó az elhangzott mondatról" },
       },
     ],
   },
@@ -270,7 +265,7 @@ const blockList: Omit<Block, "number">[] = [
       {
         kind: "open",
         text: "1938-ban a seattle-i Mountaineers hegymászóklub két tagja, Lloyd és Mary Anderson lett az első és második tagja egy szövetkezetnek, amely ma már egész Amerikában működtet üzleteket. Mi a neve?",
-        answer: "REI",
+        answer: "REI (Recreational Equipment, Inc.)",
       },
       {
         kind: "open",
@@ -291,7 +286,7 @@ const blockList: Omit<Block, "number">[] = [
         kind: "open",
         text: "A jelenet alatt szóló dalt játszó zenekarnak melyik a legtöbbször meghallgatott száma Spotifyon? (~2 milliárd lejátszással)",
         answer: "Sultans of Swing",
-        video: { url: gta6Scene.url, poster: gta6Poster.url, label: "Jelenet a GTA 6-ból" },
+        video: { url: gta6Scene, label: "Jelenet a GTA 6-ból" },
       },
       {
         kind: "open",
@@ -316,7 +311,7 @@ const blockList: Omit<Block, "number">[] = [
         kind: "open",
         text: "Melyik játék minimapja látható a képen?",
         answer: "GTA IV",
-        image: { url: minimap.url, alt: "Egy játék kör alakú minimapja" },
+        image: { url: minimap, alt: "Egy játék kör alakú minimapja" },
       },
       {
         kind: "open",
