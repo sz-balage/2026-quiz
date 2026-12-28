@@ -2,7 +2,6 @@ import { Play } from "lucide-react";
 import { useState, type RefObject } from "react";
 
 import {
-  gameRules,
   quizTitle,
   type Block,
   type ChoiceQuestion,
@@ -80,22 +79,14 @@ function VideoSlide({
 
 function TitleSlide() {
   return (
-    <div className="stage-glow flex h-full flex-col justify-between p-[110px]">
+    <div className="stage-glow flex h-full flex-col justify-center gap-[50px] p-[110px]">
       <p className="font-display text-[34px] font-semibold uppercase tracking-[0.3em] text-accent">
         Szilveszter · kvízest
       </p>
-      <h1 className="font-display text-[190px] font-extrabold leading-[0.9] tracking-tight">
+      <h1 className="font-display text-[230px] font-extrabold leading-[0.9] tracking-tight">
         {quizTitle.replace(" 2026", "")}
         <span className="block text-primary">2026</span>
       </h1>
-      <ul className="grid grid-cols-4 gap-[28px]">
-        {gameRules.map((rule, i) => (
-          <li key={rule} className="rounded-3xl border-2 border-border bg-card p-[30px]">
-            <span className="font-display text-[30px] font-bold text-primary">0{i + 1}</span>
-            <p className="mt-[10px] text-[30px] leading-snug">{rule}</p>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
@@ -116,14 +107,6 @@ function BlockSlide({ block }: { block: Block }) {
         <span className="rounded-full bg-primary px-[40px] py-[16px] font-display text-[40px] font-bold text-primary-foreground">
           {block.points} pont
         </span>
-        {block.rules.map((rule) => (
-          <span
-            key={rule}
-            className="rounded-full border-2 border-border bg-card px-[36px] py-[16px] text-[34px]"
-          >
-            {rule}
-          </span>
-        ))}
       </div>
     </div>
   );

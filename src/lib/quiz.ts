@@ -1,3 +1,4 @@
+import agiaTriada from "@/assets/agia-triada.jpg.asset.json";
 import aotWalls from "@/assets/aot-walls.jpg.asset.json";
 import atomium from "@/assets/atomium-wide.jpg.asset.json";
 import capeTown from "@/assets/cape-town.jpg.asset.json";
@@ -9,10 +10,19 @@ import doomsdayStream from "@/assets/doomsday-stream.png.asset.json";
 import gta6Poster from "@/assets/gta6-poster.jpg.asset.json";
 import gta6Scene from "@/assets/gta6-scene.mp4.asset.json";
 import genghis from "@/assets/genghis.jpg.asset.json";
+import houdini from "@/assets/houdini.jpg.asset.json";
+import kimJongIl from "@/assets/kim-jong-il.jpg.asset.json";
+import machuPicchu from "@/assets/machu-picchu.jpg.asset.json";
+import maduro from "@/assets/maduro.jpg.asset.json";
 import keanu from "@/assets/keanu.jpg.asset.json";
 import mercury from "@/assets/mercury.jpg.asset.json";
 import minimap from "@/assets/minimap.png.asset.json";
 import petra from "@/assets/petra.jpg.asset.json";
+import ritaOra from "@/assets/rita-ora.jpg.asset.json";
+import saintPetersburg from "@/assets/saint-petersburg.jpg.asset.json";
+import sunnyBeach from "@/assets/sunny-beach.jpg.asset.json";
+import tesla from "@/assets/tesla.jpg.asset.json";
+import vittoriano from "@/assets/vittoriano.jpg.asset.json";
 
 export type QuizImage = { url: string; alt: string };
 export type QuizVideo = { url: string; poster: string; label: string };
@@ -54,18 +64,10 @@ export type Block = {
   number: string;
   name: string;
   points: number;
-  rules: string[];
   questions: Question[];
 };
 
 export const quizTitle = "Szilveszteri Kvíz 2026";
-
-export const gameRules = [
-  "Egymást követő feladatblokkok",
-  "Minden blokk végén jönnek a helyes válaszok",
-  "Összesen 100 megszerezhető pont",
-  "Döntetlennél végső tipp dönt",
-];
 
 const pairText =
   "Mely ország(ok) szomszédos(ak) a híresség szülőhazájával és a helyszín országával is?";
@@ -75,7 +77,6 @@ const blockList: Omit<Block, "number">[] = [
   {
     name: "Feleletválasztós kérdések",
     points: 10,
-    rules: ["10 kérdés", "4 válaszlehetőség", "1 helyes válasz", "Helyes válaszonként 1 pont"],
     questions: [
       {
         kind: "choice",
@@ -135,7 +136,6 @@ const blockList: Omit<Block, "number">[] = [
   {
     name: "Celebföldrajz",
     points: 10,
-    rules: ["Balra egy híresség, jobbra egy helyszín", "Melyik ország szomszédos mindkettővel?", "Feladványonként 2 pont"],
     questions: [
       {
         kind: "pair",
@@ -172,12 +172,46 @@ const blockList: Omit<Block, "number">[] = [
         place: { name: "Fokváros", country: "Dél-afrikai Köztársaság", image: { url: capeTown.url, alt: "Egy nagyváros felhőkarcolói és kikötője felülről" } },
         answer: "Mozambik",
       },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Nikola Tesla", country: "Horvátország", image: { url: tesla.url, alt: "Egy híresség portréja" } },
+        place: { name: "Il Vittoriano (Viktor Emánuel-emlékmű)", country: "Olaszország", image: { url: vittoriano.url, alt: "Egy fehér márvány emlékmű oszlopsorral" } },
+        answer: "Szlovénia",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Kim Dzsongil", country: "Észak-Korea", image: { url: kimJongIl.url, alt: "Egy híresség portréja" } },
+        place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg.url, alt: "Egy nagyváros felülről, előtérben egy kastéllyal" } },
+        answer: "Kína",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Nicolás Maduro", country: "Venezuela", image: { url: maduro.url, alt: "Egy híresség portréja" } },
+        place: { name: "Machu Picchu", country: "Peru", image: { url: machuPicchu.url, alt: "Romváros egy hegygerincen" } },
+        answer: "Kolumbia, Brazília",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Rita Ora", country: "Koszovó", image: { url: ritaOra.url, alt: "Egy híresség portréja" } },
+        place: { name: "Szentháromság-kolostor (Agia Triada)", country: "Görögország", image: { url: agiaTriada.url, alt: "Kolostor egy sziklaszirt tetején" } },
+        answer: "Albánia, Észak-Macedónia",
+      },
+      {
+        kind: "pair",
+        text: pairText,
+        celebrity: { name: "Harry Houdini", country: "Magyarország", image: { url: houdini.url, alt: "Egy híresség portréja" } },
+        place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach.url, alt: "Tengerparti üdülőváros szállodasora a víz felől" } },
+        answer: "Románia, Szerbia",
+      },
     ],
   },
   {
     name: "Kapcsolat kör",
     points: 11,
-    rules: ["A válaszok között közös kapcsolat van", "Helyes válaszonként 1 pont", "A kapcsolat megnevezése 2 pont"],
     questions: [
       {
         kind: "open",
@@ -228,7 +262,6 @@ const blockList: Omit<Block, "number">[] = [
   {
     name: "Általános kérdések",
     points: 10,
-    rules: ["Nyílt végű kérdések", "Helyes válaszonként 1 pont"],
     questions: [
       {
         kind: "open",
@@ -253,23 +286,23 @@ const blockList: Omit<Block, "number">[] = [
       },
       {
         kind: "open",
-        text: "A One Piece-ben mi Luffy ördöggyümölcsének valódi neve, amelyet a Világkormány évszázadokon át Gomu Gomu no Mi néven rejtegetett?",
-        answer: "Hito Hito no Mi, Nika modell",
-      },
-      {
-        kind: "open",
-        text: "Mit üzen a szerver a 418-as HTTP státuszkóddal?",
-        answer: "„I'm a teapot” – Teáskanna vagyok",
-      },
-      {
-        kind: "open",
         text: "Melyik állat ujjlenyomata hasonlít annyira az emberére, hogy még mikroszkóp alatt is alig lehet megkülönböztetni tőle?",
         answer: "Koala",
       },
       {
         kind: "open",
-        text: "Melyik rapper kapott elsőként zenei Pulitzer-díjat, 2018-ban?",
-        answer: "Kendrick Lamar (DAMN.)",
+        text: "Ki volt a legfiatalabb játékos, aki valaha elnyerte az NBA legértékesebb játékosának (MVP) járó díjat?",
+        answer: "Derrick Rose",
+      },
+      {
+        kind: "open",
+        text: "Ki volt az az előadó, aki a Fortnite történetének első élő koncertjét adta a játékban?",
+        answer: "Marshmello (2019)",
+      },
+      {
+        kind: "open",
+        text: "A Spotify éves listáját az End of Beginning című dal vezette. A dal előadója színészként is ismert. Melyik népszerű, 2016-ban indult sorozatban játszott?",
+        answer: "Stranger Things",
       },
     ],
   },
