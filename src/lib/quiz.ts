@@ -1,3 +1,12 @@
+import deutschPost from "@/assets/deutsch-post.png.asset.json";
+import kosaPoster from "@/assets/kosa-poster.jpg.asset.json";
+import kosaQuote from "@/assets/kosa-quote.mp4.asset.json";
+import lazarPoster from "@/assets/lazar-poster.jpg.asset.json";
+import lazarQuote from "@/assets/lazar-quote.mp4.asset.json";
+import pocsPoster from "@/assets/pocs-poster.jpg.asset.json";
+import pocsQuote from "@/assets/pocs-quote.mp4.asset.json";
+import trumpPoster from "@/assets/trump-poster.jpg.asset.json";
+import trumpQuote from "@/assets/trump-quote.mp4.asset.json";
 import agiaTriada from "@/assets/agia-triada.jpg.asset.json";
 import aotWalls from "@/assets/aot-walls.jpg.asset.json";
 import atomium from "@/assets/atomium-wide.jpg.asset.json";
@@ -47,6 +56,10 @@ export type OpenQuestion = {
   image?: QuizImage;
   video?: QuizVideo;
   details?: AnswerDetail[];
+  /** Played full screen in the answers pass, between the question again and its answer. */
+  revealVideo?: QuizVideo;
+  /** Shown under the question in the answers pass instead of the written answer. */
+  revealImage?: QuizImage;
 };
 
 /** Celebrity + landmark: name the countries bordering both of their countries. */
@@ -210,6 +223,42 @@ const blockList: Omit<Block, "number">[] = [
     ],
   },
   {
+    name: "Politikusok mondatai",
+    points: 10,
+    questions: [
+      {
+        kind: "open",
+        text: "Ki mondta? „Ilyen mellbőséggel kételkedek benne, hogy valaki kiskorú.”",
+        answer: "Pócs János",
+        revealVideo: { url: pocsQuote.url, poster: pocsPoster.url, label: "Videó az elhangzott mondatról" },
+      },
+      {
+        kind: "open",
+        text: "Ki mondta? „Megeszik a kutyákat”, „megeszik a macskákat…”",
+        answer: "Donald Trump",
+        revealVideo: { url: trumpQuote.url, poster: trumpPoster.url, label: "Videó az elhangzott mondatról" },
+      },
+      {
+        kind: "open",
+        text: "Ki mondta? „Aki erre nem képes, akinek nincs semmije, az annyit is ér.”",
+        answer: "Lázár János",
+        revealVideo: { url: lazarQuote.url, poster: lazarPoster.url, label: "Videó az elhangzott mondatról" },
+      },
+      {
+        kind: "open",
+        text: "Ki írta? „Ennyi.”",
+        answer: "Deutsch Tamás",
+        revealImage: { url: deutschPost.url, alt: "Deutsch Tamás Facebook-posztja: „Ennyi.”" },
+      },
+      {
+        kind: "open",
+        text: "Ki mondta? „Próbálja ki, aki nem hisz nekem, igyon meg egy üveg kólát, ki fogja böfögni.”",
+        answer: "Kósa Lajos",
+        revealVideo: { url: kosaQuote.url, poster: kosaPoster.url, label: "Videó az elhangzott mondatról" },
+      },
+    ],
+  },
+  {
     name: "Kapcsolat kör",
     points: 11,
     questions: [
@@ -323,6 +372,7 @@ export type Slide =
 /**
  * Each block: intro, every question, a divider, then every question again with the answer shown.
  * A question with a video gets the video on a slide of its own right before it, in the first pass only.
+ * A question with a reveal video shows again unanswered in the answers pass, then the video, then the answer.
  */
 export function buildSlides(source: Block[]): Slide[] {
   const slides: Slide[] = [{ kind: "title" }];
@@ -336,6 +386,10 @@ export function buildSlides(source: Block[]): Slide[] {
     });
     slides.push({ kind: "answers", block });
     block.questions.forEach((question, index) => {
+      if (question.kind === "open" && question.revealVideo) {
+        slides.push({ kind: "question", block, question, index, reveal: false });
+        slides.push({ kind: "video", block, video: question.revealVideo });
+      }
       slides.push({ kind: "question", block, question, index, reveal: true });
     });
   }

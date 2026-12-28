@@ -253,6 +253,15 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
             />
             {reveal && <AnswerCard answer={question.answer} />}
           </div>
+        ) : question.revealImage ? (
+          reveal && (
+            <img
+              data-testid="answer"
+              src={question.revealImage.url}
+              alt={question.revealImage.alt}
+              className="answer-pop h-[640px] w-auto rounded-3xl border-2 border-border object-contain"
+            />
+          )
         ) : question.video ? (
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
             <video
