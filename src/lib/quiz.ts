@@ -19,8 +19,8 @@ import mercury from "@/assets/mercury.jpg.asset.json";
 import minimap from "@/assets/minimap.png.asset.json";
 import petra from "@/assets/petra.jpg.asset.json";
 import ritaOra from "@/assets/rita-ora.jpg.asset.json";
-import saintPetersburg from "@/assets/saint-petersburg.jpg.asset.json";
-import sunnyBeach from "@/assets/sunny-beach.jpg.asset.json";
+import saintPetersburg from "@/assets/peterhof.png.asset.json";
+import sunnyBeach from "@/assets/sunny-beach-aerial.png.asset.json";
 import tesla from "@/assets/tesla.jpg.asset.json";
 import vittoriano from "@/assets/vittoriano.jpg.asset.json";
 
@@ -183,7 +183,7 @@ const blockList: Omit<Block, "number">[] = [
         kind: "pair",
         text: pairText,
         celebrity: { name: "Kim Dzsongil", country: "Észak-Korea", image: { url: kimJongIl.url, alt: "Egy híresség portréja" } },
-        place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg.url, alt: "Egy nagyváros felülről, előtérben egy kastéllyal" } },
+        place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg.url, alt: "Egy sárga palota aranyszobros szökőkútsorral" } },
         answer: "Kína",
       },
       {
@@ -204,7 +204,7 @@ const blockList: Omit<Block, "number">[] = [
         kind: "pair",
         text: pairText,
         celebrity: { name: "Harry Houdini", country: "Magyarország", image: { url: houdini.url, alt: "Egy híresség portréja" } },
-        place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach.url, alt: "Tengerparti üdülőváros szállodasora a víz felől" } },
+        place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach.url, alt: "Tengerparti üdülőváros szállodái és strandja felülről" } },
         answer: "Románia, Szerbia",
       },
     ],
