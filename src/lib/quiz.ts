@@ -120,6 +120,18 @@ const blockList: Omit<Block, "number">[] = [
         correct: 3,
         image: { url: aotWalls, alt: "Három koncentrikus fal felülnézetből" },
       },
+      {
+        kind: "choice",
+        text: "Milyen második leleplezés vezetett Jensen Huang lemondásához 2026. november 12-én?",
+        options: ["Az amerikai tőzsdefelügyelet (SEC) bennfentes kereskedelemmel kapcsolatos vizsgálata", "Egy cégen belüli, közvetlen beosztottjával folytatott, eltitkolt viszonyról szóló beszámolók", "Egy kiszivárgott e-mail, amely az Nvidia székhelyének külföldre költöztetését tervezte", "Egy csoportos per a hibás Blackwell AI szerverchipek miatt"],
+        correct: 1,
+      },
+      {
+        kind: "choice",
+        text: "Melyik legendás magyar zenekar két egykori tagja (zeneszerzőként és szövegíróként) jegyzi az István, a király rockoperát?",
+        options: ["Omega", "P. Mobil", "Locomotiv GT", "Illés"], correct: 3,
+        revealNote: { before: "Szörényi Levente · ", highlight: "Bródy János" },
+      },
     ],
   },
   {

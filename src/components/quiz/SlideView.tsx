@@ -164,6 +164,7 @@ function getQuestionNumber(block: Block, question: Question, index: number) {
 }
 
 function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: boolean }) {
+  const compact = question.text.length > 180;
   const options = (
     <ol className={question.image ? "grid gap-[22px]" : "grid grid-cols-2 gap-[28px]"}>
       {question.options.map((option, i) => {
@@ -178,17 +179,17 @@ function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: bo
             key={option}
             data-correct={reveal && isCorrect ? "true" : undefined}
             className={`flex items-center gap-[30px] rounded-3xl border-2 px-[34px] ${
-              question.image ? "py-[22px]" : "py-[34px]"
+              compact ? "py-[14px]" : question.image ? "py-[22px]" : "py-[34px]"
             } ${state}`}
           >
             <span
-              className={`grid size-[84px] shrink-0 place-items-center rounded-2xl font-display text-[48px] font-extrabold ${
+              className={`grid size-[84px] shrink-0 place-items-center rounded-2xl font-display ${compact ? "text-[38px]" : "text-[48px]"} font-extrabold ${
                 reveal && isCorrect ? "bg-primary-foreground text-primary" : "bg-muted text-primary"
               }`}
             >
               {letters[i]}
             </span>
-            <span className="text-[52px] font-semibold leading-tight">{option}</span>
+            <span className={`font-semibold leading-tight ${compact ? "text-[36px]" : "text-[52px]"}`}>{option}</span>
           </li>
         );
       })}
@@ -199,7 +200,7 @@ function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: bo
     <>
       <h2
         className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
-          question.image || question.followUp ? "text-[56px]" : "text-[72px]"
+          compact ? "text-[40px]" : question.image || question.followUp ? "text-[56px]" : "text-[72px]"
         }`}
       >
         {question.text}
