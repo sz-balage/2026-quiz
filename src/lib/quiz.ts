@@ -595,8 +595,8 @@ const blockList: Omit<Block, "number">[] = [
     questions: [
       {
         kind: "wager",
-        text: "A 2026-os országgyűlési választás után hány nő szerzett mandátumot az új Országgyűlésben?",
-        answer: "54 nő.",
+        text: "Hány mandátumot szerzett a Tisza Párt a 2026-os országgyűlési választáson?",
+        answer: "141 mandátum.",
       },
     ],
   },

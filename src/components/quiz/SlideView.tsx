@@ -88,6 +88,16 @@ function BlockSlide({ block }: { block: Block }) {
           {block.points} pont
         </span>
       </div>
+      {block.name === "Záró bónuszkérdés" && (
+        <div className="mt-[36px] max-w-[1200px]">
+          <p className="font-display text-[32px] font-semibold uppercase tracking-[0.2em] text-accent">Hint: Politika</p>
+          <p className="mt-[16px] font-display text-[34px] font-semibold text-muted-foreground">Válasszatok tétet a válasz előtt</p>
+          <div className="mt-[16px] grid grid-cols-2 gap-[20px]">
+            <p className="rounded-2xl border border-border bg-card px-[24px] py-[18px] text-[28px] font-semibold">1 pont · Helyes: +1 · Hibás: −1</p>
+            <p className="rounded-2xl border border-border bg-card px-[24px] py-[18px] text-[28px] font-semibold">2 pont · Helyes: +2 · Hibás: −2</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -421,24 +431,7 @@ function WagerBody({ question, reveal }: { question: WagerQuestion; reveal: bool
           </p>
         </div>
       ) : (
-        <div className="mt-auto text-center">
-          <p className="font-display text-[38px] font-semibold uppercase tracking-[0.18em] text-accent">
-            Válasszatok tétet a válasz előtt
-          </p>
-          <div className="mt-[28px] grid grid-cols-2 gap-[24px]">
-            {[1, 2].map((stake) => (
-              <div
-                key={stake}
-                className="rounded-3xl border-2 border-border bg-card px-[30px] py-[24px]"
-              >
-                <p className="font-display text-[72px] font-extrabold leading-none text-primary">
-                  {stake} pont
-                </p>
-                <p className="mt-[14px] text-[28px] font-semibold">Helyes: +{stake} · Hibás: −{stake}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <div className="mt-auto" />
       )}
     </>
   );
