@@ -8,27 +8,6 @@ export const throwbackBlock: Omit<Block, "number"> = {
   questions: [
     {
       kind: "choice",
-      text: "Melyik lett 2021-ben a Netflix addigi legnézettebb sorozata?",
-      options: ["Bridgerton", "A nagy pénzrablás", "Lupin", "Squid Game"],
-      correct: 3,
-      points: 2,
-    },
-    {
-      kind: "choice",
-      text: "Ki kapta a legjobb férfi főszereplő Oscarját a 2021-es gálán?",
-      options: ["Chadwick Boseman", "Anthony Hopkins", "Riz Ahmed", "Gary Oldman"],
-      correct: 1,
-      points: 2,
-    },
-    {
-      kind: "choice",
-      text: "Ki lépett fel a 2021-es Super Bowl félidei show-jában?",
-      options: ["Shakira és Jennifer Lopez", "The Weeknd", "Rihanna", "Usher"],
-      correct: 1,
-      points: 2,
-    },
-    {
-      kind: "choice",
       text: "Melyik testnedv angol neve olvasható ki a most hallott/látott rapper művésznevéből?",
       options: ["Nyál", "Vér", "Takony", "Vizelet"],
       correct: 2,
@@ -37,18 +16,37 @@ export const throwbackBlock: Omit<Block, "number"> = {
       revealNote: { before: "Cochise – Tell Em ft. ", highlight: "$NOT" },
     },
     {
-      kind: "open",
-      text: "Melyik cég részvényeinek árfolyama lőtt ki 2021 elején, miután redditezők tömegesen kezdték vásárolni?",
-      answer: "GameStop",
+      kind: "choice",
+      text: "Ki lőtte a 2016-os foci-Eb döntőjének győztes gólját?",
+      options: ["Cristiano Ronaldo", "Nani", "Éder", "Ricardo Quaresma"],
+      correct: 2,
       points: 2,
-      revealImage: {
-        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/GameStop_store_Ypsilanti.JPG/1280px-GameStop_store_Ypsilanti.JPG",
-        alt: "GameStop üzlet bejárata Ypsilanti településen",
-      },
-      revealImageCredit: {
-        label: "Dwight Burdette · CC BY 3.0",
-        url: "https://commons.wikimedia.org/wiki/File:GameStop_store_Ypsilanti.JPG",
-      },
+    },
+    {
+      kind: "choice",
+      text: "Melyik dal lett a Billboard 2011-es éves Hot 100-as listájának első helyezettje, miután hét egymást követő héten át vezette a heti listát?",
+      options: [
+        "LMFAO: Party Rock Anthem",
+        "Adele: Rolling in the Deep",
+        "Pitbull: Give Me Everything",
+        "Katy Perry: Firework",
+      ],
+      correct: 1,
+      points: 2,
+    },
+    {
+      kind: "choice",
+      text: "Melyik közösségi oldal indult el nyilvánosan 2006-ban?",
+      options: ["Facebook", "MySpace", "Instagram", "Twitter"],
+      correct: 3,
+      points: 2,
+    },
+    {
+      kind: "choice",
+      text: "Melyik kultikus magyar vígjáték jelent meg 2001-ben egy útszéli büfé törzsvendégeiről?",
+      options: ["Valami Amerika", "Üvegtigris", "Kontroll", "Csak szex és más semmi"],
+      correct: 1,
+      points: 2,
     },
   ],
 };
