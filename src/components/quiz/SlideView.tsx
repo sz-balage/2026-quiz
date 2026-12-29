@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import { AlbumOrderBody, AudioSlide, HintSlide, VideoSlide } from "./MediaSlides";
 import { OpenAnswerParts } from "./OpenAnswerParts";
 import { PairReveal } from "./PairReveal";
+import { BreakSlide } from "./BreakSlide";
 
 import {
   quizTitle,
@@ -34,6 +35,7 @@ export function SlideView({
   onVideoEnded: () => void;
 }) {
   if (slide.kind === "title") return <TitleSlide />;
+  if (slide.kind === "break") return <BreakSlide />;
   if (slide.kind === "video") {
     return <VideoSlide video={slide.video} videoRef={videoRef} onEnded={onVideoEnded} />;
   }

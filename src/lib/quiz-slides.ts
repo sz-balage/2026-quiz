@@ -2,6 +2,7 @@ import type { Block, Question, QuizAudio, QuizVideo } from "./quiz-types";
 
 export type Slide =
   | { kind: "title" }
+  | { kind: "break" }
   | { kind: "block"; block: Block }
   | { kind: "answers"; block: Block }
   | { kind: "video"; block: Block; video: QuizVideo }
@@ -37,6 +38,7 @@ export function buildSlides(source: Block[]): Slide[] {
       }
       slides.push({ kind: "question", block, question, index, reveal: true });
     });
+    if (block.breakAfter) slides.push({ kind: "break" });
   }
   return slides;
 }

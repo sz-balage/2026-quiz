@@ -23,7 +23,7 @@ export const throwbackBlock: Omit<Block, "number"> = {
     {
       kind: "choice",
       text: "Ki lépett fel a 2021-es Super Bowl félidei show-jában?",
-      options: ["Shakira és Jennifer Lopez (2020)", "The Weeknd", "Rihanna (2023)", "Usher (2024)"],
+      options: ["Shakira és Jennifer Lopez", "The Weeknd", "Rihanna", "Usher"],
       correct: 1,
       points: 2,
     },

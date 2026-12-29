@@ -100,4 +100,5 @@ export type Block = {
   name: string;
   points: number;
   questions: Question[];
+  breakAfter?: boolean;
 };
