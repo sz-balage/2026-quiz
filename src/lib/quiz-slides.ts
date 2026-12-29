@@ -24,7 +24,7 @@ export function buildSlides(source: Block[]): Slide[] {
       ) {
         slides.push({ kind: "audio", block, audio: question.audio });
       }
-      if (question.kind === "open" && question.video) {
+      if ((question.kind === "open" || question.kind === "choice") && question.video) {
         slides.push({ kind: "video", block, video: question.video });
       }
       slides.push({ kind: "question", block, question, index, reveal: false });

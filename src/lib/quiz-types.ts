@@ -1,7 +1,7 @@
-export type QuizImage = { url: string; alt: string };
+export type QuizImage = { url: string; alt: string; credit?: { label: string; url: string } };
 export type QuizVideo = { url: string; label: string };
-export type QuizAudio = { url: string; label: string; cover?: QuizImage; displayTitle?: string };
-export type AnswerPart = { label: string; answer: string; points: string };
+export type QuizAudio = { url: string; label: string; displayTitle?: string };
+export type AnswerPart = { label: string; answer: string; points: string; image?: QuizImage };
 /** One line of an answer breakdown, shown under the answer on the reveal slide. */
 export type AnswerDetail = { word: string; language: string; from: string };
 
@@ -13,7 +13,10 @@ export type ChoiceQuestion = {
   /** Index of the correct option (0 = A, 3 = D). */
   correct: 0 | 1 | 2 | 3;
   points?: number;
+  followUp?: { text: string; answer: string; points: number };
+  revealNote?: { before: string; highlight: string };
   image?: QuizImage;
+  video?: QuizVideo;
   hint?: string;
   stake?: 1 | 2 | 3;
   audio?: QuizAudio;
@@ -25,6 +28,7 @@ export type OpenQuestion = {
   text: string;
   quote?: string;
   answer: string;
+  points?: number;
   hint?: string;
   stake?: 1 | 2 | 3;
   audio?: QuizAudio;
@@ -36,6 +40,7 @@ export type OpenQuestion = {
   revealVideo?: QuizVideo;
   /** Shown under the question in the answers pass instead of the written answer. */
   revealImage?: QuizImage;
+  revealImageCredit?: { label: string; url: string };
 };
 
 /** Celebrity + landmark: name the countries bordering both of their countries. */
@@ -45,6 +50,7 @@ export type PairQuestion = {
   celebrity: { name: string; country: string; image: QuizImage };
   place: { name: string; country: string; image: QuizImage };
   answer: string;
+  revealMap?: QuizImage;
 };
 
 export type EstimateQuestion = {
@@ -57,7 +63,7 @@ export type EstimateQuestion = {
 };
 
 export type AlbumTrack = {
-  letter: "A" | "B" | "C" | "D" | "E";
+  letter: "A" | "B" | "C" | "D" | "E" | "F";
   songTitle: string;
   artist: string;
   album: string;
@@ -69,6 +75,15 @@ export type AlbumTrack = {
 
 export type AlbumOrderQuestion = { kind: "album-order"; text: string; tracks: AlbumTrack[] };
 
+export type ConnectionGridQuestion = {
+  kind: "connection-grid";
+  text: string;
+  words: string[];
+  numberedWords: string[];
+  groups: { name: string; words: string[] }[];
+  details: Record<string, string>;
+};
+
 export type WagerQuestion = { kind: "wager"; text: string; answer: string };
 
 export type Question =
@@ -77,6 +92,7 @@ export type Question =
   | PairQuestion
   | EstimateQuestion
   | AlbumOrderQuestion
+  | ConnectionGridQuestion
   | WagerQuestion;
 
 export type Block = {

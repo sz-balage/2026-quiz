@@ -1,6 +1,10 @@
 import deutschPost from "@/assets/deutsch-post.png";
+import ebGoalScreenshot from "@/assets/ebgol.png.jpg";
+import { connectionGridBlock } from "./quiz-connection-grid";
+import { throwbackBlock } from "./quiz-throwback";
+import { quizRevealAssets } from "./quiz-reveal-assets";
+import ebGoalAudio from "@/assets/ebgol.mp4";
 import aLot from "@/assets/a_lot.mp4";
-import aLotCover from "@/assets/a_lot-cover.jpg";
 import aranybula from "@/assets/aranybula.mp4";
 import charliAudio from "@/assets/charlixcx.mp4";
 import charliCover from "@/assets/charlixcx_albumcover.png";
@@ -12,6 +16,8 @@ import drakeAudio from "@/assets/drake.mp4";
 import drakeCover from "@/assets/drake_albumcover.jpg";
 import fontainesAudio from "@/assets/fontainesdc.mp4";
 import fontainesCover from "@/assets/fontainesdc_albumcover.jpg";
+import gta6AlbumCover from "@/assets/gta6_albumcover.jpg";
+import gta6Audio from "@/assets/flowerinahurricane.mp4";
 import goodBadUglyAudio from "@/assets/joarusszesacsuf.mp4";
 import indianaJonesAudio from "@/assets/indianajones.mp4";
 import oliviaAudio from "@/assets/oliviarodrigo.mp4";
@@ -50,30 +56,12 @@ import tesla from "@/assets/tesla.jpg";
 import vittoriano from "@/assets/vittoriano.jpg";
 
 import type { Block } from "./quiz-types";
-
-export type {
-  AlbumOrderQuestion,
-  AlbumTrack,
-  AnswerDetail,
-  AnswerPart,
-  Block,
-  ChoiceQuestion,
-  EstimateQuestion,
-  OpenQuestion,
-  PairQuestion,
-  Question,
-  QuizAudio,
-  QuizImage,
-  QuizVideo,
-  WagerQuestion,
-} from "./quiz-types";
+export type { AlbumOrderQuestion, AlbumTrack, AnswerDetail, AnswerPart, Block, ChoiceQuestion, EstimateQuestion, OpenQuestion, PairQuestion, Question, QuizAudio, QuizImage, QuizVideo, WagerQuestion } from "./quiz-types";
 
 export const quizTitle = "Szilveszteri Kvíz 2026";
 
-const pairText =
-  "Mely ország(ok) szomszédos(ak) a híresség szülőhazájával és a helyszín országával is?";
+const pairText = "Mely ország(ok) szomszédos(ak) a híresség szülőhazájával és a helyszín országával is?";
 
-/** Blocks in playing order; their numbers are assigned from this order. */
 const blockList: Omit<Block, "number">[] = [
   {
     name: "Feleletválasztós kérdések",
@@ -82,8 +70,8 @@ const blockList: Omit<Block, "number">[] = [
       {
         kind: "choice",
         text: "A dupla kiszállós (double out) dartsban melyik a legkisebb háromjegyű pontszám, amelyből nem lehet 3 nyíllal kiszállni?",
-        options: ["129", "149", "159", "169"],
-        correct: 2,
+        options: ["129", "149", "169", "159"],
+        correct: 3,
       },
       {
         kind: "choice",
@@ -110,20 +98,20 @@ const blockList: Omit<Block, "number">[] = [
       {
         kind: "choice",
         text: "Melyik híresség adta össze Taylor Swiftet és Travis Kelce-t az esküvőjükön?",
-        options: ["Jimmy Fallon", "Ed Sheeran", "Ryan Reynolds", "Adam Sandler"],
-        correct: 3,
+        options: ["Adam Sandler", "Ed Sheeran", "Ryan Reynolds", "Jimmy Fallon"],
+        correct: 0,
       },
       {
         kind: "choice",
         text: "Mi volt a neve az idei Spotify Wrapped új funkciójának, amely egy másik országból származó, hozzád hasonló zenei ízlésű felhasználóval párosított össze?",
-        options: ["Sound Soulmate", "Audio Twin", "Listening Match", "Music Twin"],
-        correct: 1,
+        options: ["Audio Twin", "Sound Soulmate", "Listening Match", "Music Twin"],
+        correct: 0,
       },
       {
         kind: "choice",
         text: "Melyik brit zenekarról készült 2026-ban a Don't Look Back in Anger című dokumentumfilm, amely a zenekar tagjainak újraegyesülését és visszatérő turnéját mutatja be?",
-        options: ["Blur", "Oasis", "Radiohead", "Arctic Monkeys"],
-        correct: 1,
+        options: ["Blur", "Radiohead", "Oasis", "Arctic Monkeys"],
+        correct: 2,
       },
       {
         kind: "choice",
@@ -144,6 +132,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Luka Dončić", country: "Szlovénia", image: { url: doncic, alt: "Egy híresség portréja" } },
         place: { name: "Törcsvári („Drakula”) kastély", country: "Románia", image: { url: bran, alt: "Egy kastély egy erdős dombon" } },
         answer: "Magyarország",
+        revealMap: quizRevealAssets.celebfoldrajz01,
       },
       {
         kind: "pair",
@@ -151,6 +140,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Salvador Dalí", country: "Spanyolország", image: { url: dali, alt: "Egy híresség portréja" } },
         place: { name: "Atomium, Brüsszel", country: "Belgium", image: { url: atomium, alt: "Egy gömbökből álló építmény" } },
         answer: "Franciaország",
+        revealMap: quizRevealAssets.celebfoldrajz02,
       },
       {
         kind: "pair",
@@ -158,6 +148,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Keanu Reeves", country: "Libanon", image: { url: keanu, alt: "Egy híresség portréja" } },
         place: { name: "Petra", country: "Jordánia", image: { url: petra, alt: "Sziklába vájt épület" } },
         answer: "Szíria, Izrael",
+        revealMap: quizRevealAssets.celebfoldrajz03,
       },
       {
         kind: "pair",
@@ -165,6 +156,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Magnus Carlsen", country: "Norvégia", image: { url: carlsen, alt: "Egy híresség portréja" } },
         place: { name: "Dzsingisz kán lovasszobra", country: "Mongólia", image: { url: genghis, alt: "Egy óriási lovasszobor" } },
         answer: "Oroszország",
+        revealMap: quizRevealAssets.celebfoldrajz04,
       },
       {
         kind: "pair",
@@ -172,6 +164,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Freddie Mercury", country: "Tanzánia", image: { url: mercury, alt: "Egy híresség a színpadon" } },
         place: { name: "Fokváros", country: "Dél-afrikai Köztársaság", image: { url: capeTown, alt: "Egy nagyváros felhőkarcolói és kikötője felülről" } },
         answer: "Mozambik",
+        revealMap: quizRevealAssets.celebfoldrajz05,
       },
       {
         kind: "pair",
@@ -179,6 +172,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Nikola Tesla", country: "Horvátország", image: { url: tesla, alt: "Egy híresség portréja" } },
         place: { name: "Il Vittoriano (Viktor Emánuel-emlékmű)", country: "Olaszország", image: { url: vittoriano, alt: "Egy fehér márvány emlékmű oszlopsorral" } },
         answer: "Szlovénia",
+        revealMap: quizRevealAssets.celebfoldrajz06,
       },
       {
         kind: "pair",
@@ -186,6 +180,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Kim Dzsongil", country: "Észak-Korea", image: { url: kimJongIl, alt: "Egy híresség portréja" } },
         place: { name: "Szentpétervár", country: "Oroszország", image: { url: saintPetersburg, alt: "Egy sárga palota aranyszobros szökőkútsorral" } },
         answer: "Kína",
+        revealMap: quizRevealAssets.celebfoldrajz07,
       },
       {
         kind: "pair",
@@ -193,6 +188,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Nicolás Maduro", country: "Venezuela", image: { url: maduro, alt: "Egy híresség portréja" } },
         place: { name: "Machu Picchu", country: "Peru", image: { url: machuPicchu, alt: "Romváros egy hegygerincen" } },
         answer: "Kolumbia, Brazília",
+        revealMap: quizRevealAssets.celebfoldrajz08,
       },
       {
         kind: "pair",
@@ -200,6 +196,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Rita Ora", country: "Koszovó", image: { url: ritaOra, alt: "Egy híresség portréja" } },
         place: { name: "Szentháromság-kolostor (Agia Triada)", country: "Görögország", image: { url: agiaTriada, alt: "Kolostor egy sziklaszirt tetején" } },
         answer: "Albánia, Észak-Macedónia",
+        revealMap: quizRevealAssets.celebfoldrajz09,
       },
       {
         kind: "pair",
@@ -207,6 +204,7 @@ const blockList: Omit<Block, "number">[] = [
         celebrity: { name: "Harry Houdini", country: "Magyarország", image: { url: houdini, alt: "Egy híresség portréja" } },
         place: { name: "Napospart (Sunny Beach)", country: "Bulgária", image: { url: sunnyBeach, alt: "Tengerparti üdülőváros szállodái és strandja felülről" } },
         answer: "Románia, Szerbia",
+        revealMap: quizRevealAssets.celebfoldrajz10,
       },
     ],
   },
@@ -224,7 +222,7 @@ const blockList: Omit<Block, "number">[] = [
       {
         kind: "open",
         text: "Ki mondta?",
-        quote: "„Megeszik a kutyákat”, „megeszik a macskákat…”",
+        quote: "„Megeszik a kutyákat, megeszik a macskákat…”",
         answer: "Donald Trump",
         revealVideo: { url: trumpQuote, label: "Videó az elhangzott mondatról" },
       },
@@ -237,7 +235,8 @@ const blockList: Omit<Block, "number">[] = [
       },
       {
         kind: "open",
-        text: "Ki mondta? „Ennyi.”",
+        text: "Ki mondta?",
+        quote: "„Ennyi.”",
         answer: "Deutsch Tamás",
         revealImage: { url: deutschPost, alt: "Deutsch Tamás Facebook-posztja: „Ennyi.”" },
       },
@@ -258,31 +257,37 @@ const blockList: Omit<Block, "number">[] = [
         kind: "open",
         text: "Melyik faj csontváza – amelyet Barnum „Mr. Bones” Brown fedezett fel 1902-ben – szerepel a kitalált Jurassic Park logójában?",
         answer: "T. rex",
+        revealImage: quizRevealAssets.quizTrex,
       },
       {
         kind: "open",
         text: "1938-ban a seattle-i Mountaineers hegymászóklub két tagja, Lloyd és Mary Anderson lett az első és második tagja egy szövetkezetnek, amely ma már egész Amerikában működtet üzleteket. Mi a neve?",
         answer: "REI (Recreational Equipment, Inc.)",
+        revealImage: quizRevealAssets.quizRei,
       },
       {
         kind: "open",
         text: "Melyik író regényeiből készült a legtöbb filmadaptáció? Többek között A menekülő ember, A fűnyíróember és A remény rabjai is az ő művéből született.",
         answer: "Stephen King",
+        revealImage: quizRevealAssets.quizStephenKing,
       },
       {
         kind: "open",
         text: "Amerikai énekesnő, akinek a művészneve latinosan cseng. Egyik slágere egy nyári szomorúságról szól, és ő énekli A nagy Gatsby betétdalát is. Ki ő?",
         answer: "Lana Del Rey",
+        revealImage: quizRevealAssets.quizLana,
       },
       {
         kind: "open",
         text: "Hogy hívják Jázmin hercegnő tigrisét a Disney Aladdinjában?",
         answer: "Rajah",
+        revealImage: quizRevealAssets.quizRajah,
       },
       {
         kind: "open",
         text: "A jelenet alatt szóló dalt játszó zenekarnak melyik a legtöbbször meghallgatott száma Spotifyon? (~2 milliárd lejátszással)",
         answer: "Sultans of Swing",
+        revealImage: quizRevealAssets.quizSultansCover,
         video: { url: gta6Scene, label: "Jelenet a GTA 6-ból" },
       },
       {
@@ -314,36 +319,43 @@ const blockList: Omit<Block, "number">[] = [
         kind: "open",
         text: "Az Office amerikai változata 2005-ben indult az NBC-n. Melyik pennsylvaniai városban játszódik a sorozat?",
         answer: "Scranton",
+        revealImage: quizRevealAssets.quizScranton,
       },
       {
         kind: "open",
         text: "A Better Call Saul fekete-fehér jeleneteiben Saul Goodman Gene Takavic álnéven bujkál Omahában. Melyik üzletlánc egyik boltját vezeti?",
         answer: "Cinnabon",
+        revealImage: quizRevealAssets.quizCinnabon,
       },
       {
         kind: "open",
         text: "Melyik magyar úszó nyerte a legtöbb olimpiai aranyérmet?",
         answer: "Egerszegi Krisztina (5 arany)",
+        revealImage: quizRevealAssets.quizEgerszegi,
       },
       {
         kind: "open",
         text: "Melyik állat ujjlenyomata hasonlít annyira az emberére, hogy még mikroszkóp alatt is alig lehet megkülönböztetni tőle?",
         answer: "Koala",
+        revealImage: quizRevealAssets.quizKoala,
       },
       {
         kind: "open",
         text: "Ki volt a legfiatalabb játékos, aki valaha elnyerte az NBA legértékesebb játékosának (MVP) járó díjat?",
         answer: "Derrick Rose",
+        revealImage: quizRevealAssets.quizDerrickRose,
       },
       {
         kind: "open",
         text: "Ki volt az az előadó, aki a Fortnite történetének első élő koncertjét adta a játékban?",
         answer: "Marshmello (2019)",
+        revealImage: quizRevealAssets.quizMarshmello,
       },
       {
         kind: "open",
         text: "A Spotify éves listáját az End of Beginning című dal vezette. A dal előadója színészként is ismert. Melyik népszerű, 2016-ban indult sorozatban játszott?",
         answer: "Stranger Things",
+        revealImage: quizRevealAssets.quizStrangerThings,
       },
     ],
   },
@@ -353,13 +365,11 @@ const blockList: Omit<Block, "number">[] = [
     questions: [
       {
         kind: "estimate",
-        text: "Hányszor hangzik el az „a lot” kifejezés 21 Savage „a lot” című számában, a háttérválaszokat is beleértve?",
+        text: "Hányszor hangzik el az „a lot” kifejezés 21 Savage „a lot” című számában?",
         answer: "49 alkalommal",
         audio: {
           url: aLot,
           label: "Részlet a 21 Savage „a lot” című számából",
-          cover: { url: aLotCover, alt: "A 21 Savage a lot című számának albumborítója" },
-          displayTitle: "21 SAVAGE · a lot",
         },
         scoreRanges: { exact: "49", twoPoints: "47–51", onePoint: "40–58" },
       },
@@ -428,24 +438,29 @@ const blockList: Omit<Block, "number">[] = [
   },
   {
     name: "Hangos kérdések",
-    points: 10,
+    points: 13,
     questions: [
       {
         kind: "open",
         text: "Ki szavalja, és kinek a versét halljuk?",
         answer: "Sinkovits Imre szavalja Arany János versét.",
         answerParts: [
-          { label: "Szavalja", answer: "Sinkovits Imre", points: "0,5 pont" },
-          { label: "A vers szerzője", answer: "Arany János", points: "0,5 pont" },
+          { label: "Szavalja", answer: "Sinkovits Imre", points: "0,5 pont", image: quizRevealAssets.quizSinkovits },
+          { label: "A vers szerzője", answer: "Arany János", points: "0,5 pont", image: quizRevealAssets.quizAranyJanos },
         ],
         audio: { url: walesiBardok, label: "A walesi bárdok versrészlete" },
       },
       {
         kind: "choice",
-        text: "Mikor adták ki a dalban is említett, a magyar nemesség jogait először rögzítő okiratot?",
+        text: "Első rész: Mikor adták ki a dalban is említett, a magyar nemesség jogait először rögzítő okiratot?",
         options: ["1456", "1000", "1222", "1526"],
         correct: 2,
-        points: 1,
+        points: 0.5,
+        followUp: {
+          text: "Hány alkalommal töltötte meg a youtuber páros az MVM Dome-ot a 2026 tavaszi koncertsorozat során?",
+          answer: "7 alkalommal",
+          points: 0.5,
+        },
         audio: { url: aranybula, label: "Részlet az Aranybula című dalból" },
       },
       {
@@ -466,24 +481,35 @@ const blockList: Omit<Block, "number">[] = [
         text: "Mi a film címe, és ki alakította benne a „Jó” karaktert?",
         answer: "A Jó, a Rossz és a Csúf; Clint Eastwood.",
         answerParts: [
-          { label: "A film címe", answer: "A Jó, a Rossz és a Csúf", points: "0,5 pont" },
-          { label: "A „Jó” szerepében", answer: "Clint Eastwood", points: "0,5 pont" },
+          { label: "A film címe", answer: "A Jó, a Rossz és a Csúf", points: "0,5 pont", image: quizRevealAssets.quizGoodBadUglyPoster },
+          { label: "A „Jó” szerepében", answer: "Clint Eastwood", points: "0,5 pont", image: quizRevealAssets.quizClintEastwood },
         ],
         audio: { url: goodBadUglyAudio, label: "Részlet A Jó, a Rossz és a Csúf filmzenéjéből" },
       },
       {
         kind: "open",
-        text: "Mi a film címe, és ki a zeneszerzője?",
-        answer: "Indiana Jones; John Williams.",
+        text: "A most hallott gólt ki ellen, melyik tornán és melyik évben lőtte a magyar válogatott?",
+        answer: "Skócia ellen, az Eb-n, 2024-ben.",
+        revealImage: { url: ebGoalScreenshot, alt: "Képkocka a magyar–skót mérkőzés góljáról" },
         answerParts: [
-          { label: "A film címe", answer: "Indiana Jones", points: "0,5 pont" },
-          { label: "A zeneszerző", answer: "John Williams", points: "0,5 pont" },
+          { label: "Ellenfél", answer: "Skócia", points: "1 pont" },
+          { label: "Torna és évszám", answer: "Eb, 2024", points: "1 pont" },
+        ],
+        audio: { url: ebGoalAudio, label: "Gólrészlet a 2024-es labdarúgó-Európa-bajnokságról" },
+      },
+      {
+        kind: "open",
+        text: "Mi az eredeti címe annak a filmnek, amiben először megjelent az előbb hallott filmzene? Ki a filmzene szerzője?",
+        answer: "Az elveszett frigyláda fosztogatói (Raiders of the Lost Ark); John Williams.",
+        answerParts: [
+          { label: "A film eredeti címe", answer: "Az elveszett frigyláda fosztogatói (Raiders of the Lost Ark)", points: "0,5 pont", image: quizRevealAssets.quizIndianaJones },
+          { label: "A zeneszerző", answer: "John Williams", points: "0,5 pont", image: quizRevealAssets.quizJohnWilliams },
         ],
         audio: { url: indianaJonesAudio, label: "Részlet az Indiana Jones filmzenéjéből" },
       },
       {
         kind: "album-order",
-        text: "Az A–E jelű dalrészletek öt 2026-os albumról szólnak. Tegyétek az albumokat megjelenés szerint időrendbe, majd nevezzétek meg az előadót és az album címét!",
+        text: "Az A–F jelű dalrészletek hat 2026-os albumról szólnak. Tegyétek az albumokat megjelenés szerint időrendbe, majd nevezzétek meg az előadót és az album címét!",
         tracks: [
           {
             letter: "A",
@@ -511,7 +537,7 @@ const blockList: Omit<Block, "number">[] = [
             artist: "Don Toliver",
             album: "NITROUS",
             releaseDate: "2026. december 4.",
-            releaseOrder: 5,
+            releaseOrder: 6,
             audio: { url: donToliverAudio, label: "C betűjelű dalrészlet" },
             cover: { url: donToliverCover, alt: "A NITROUS albumborítója" },
           },
@@ -535,27 +561,33 @@ const blockList: Omit<Block, "number">[] = [
             audio: { url: charliAudio, label: "E betűjelű dalrészlet" },
             cover: { url: charliCover, alt: "A Music, Fashion, Film albumborítója" },
           },
+          {
+            letter: "F",
+            songTitle: "Flower In A Hurricane",
+            artist: "Grand Theft Auto VI",
+            album: "Grand Theft Auto VI: The Album",
+            releaseDate: "2026. november 20.",
+            releaseOrder: 5,
+            audio: { url: gta6Audio, label: "F betűjelű dalrészlet" },
+            cover: { url: gta6AlbumCover, alt: "A Grand Theft Auto VI: The Album borítóképe" },
+          },
         ],
       },
     ],
   },
+  connectionGridBlock,
+  throwbackBlock,
   {
     name: "Záró bónuszkérdés",
-    points: 3,
+    points: 2,
     questions: [
       {
         kind: "wager",
-        text: "Mi a Szaturnusz legnagyobb holdjának neve?",
-        answer: "Titán",
+        text: "A 2026-os országgyűlési választás után hány nő szerzett mandátumot az új Országgyűlésben?",
+        answer: "54 nő.",
       },
     ],
   },
 ];
-
-export const blocks: Block[] = blockList.map((block, i) => ({
-  ...block,
-  number: String(i + 1).padStart(2, "0"),
-}));
-
-export { buildSlides } from "./quiz-slides";
-export type { Slide } from "./quiz-slides";
+export const blocks: Block[] = blockList.map((block, i) => ({ ...block, number: String(i + 1).padStart(2, "0") }));
+export { buildSlides, type Slide } from "./quiz-slides";

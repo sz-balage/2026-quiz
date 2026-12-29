@@ -1,11 +1,14 @@
 import type { RefObject } from "react";
 
 import { AlbumOrderBody, AudioSlide, HintSlide, VideoSlide } from "./MediaSlides";
+import { OpenAnswerParts } from "./OpenAnswerParts";
+import { PairReveal } from "./PairReveal";
 
 import {
   quizTitle,
   type Block,
   type ChoiceQuestion,
+  type ConnectionGridQuestion,
   type EstimateQuestion,
   type OpenQuestion,
   type PairQuestion,
@@ -21,11 +24,13 @@ export function SlideView({
   slide,
   videoRef,
   audioRef,
+  revealedGridGroups,
   onVideoEnded,
 }: {
   slide: Slide;
   videoRef: RefObject<HTMLVideoElement | null>;
   audioRef: RefObject<HTMLAudioElement | null>;
+  revealedGridGroups: number;
   onVideoEnded: () => void;
 }) {
   if (slide.kind === "title") return <TitleSlide />;
@@ -46,6 +51,7 @@ export function SlideView({
       question={slide.question}
       index={slide.index}
       reveal={slide.reveal}
+      revealedGridGroups={revealedGridGroups}
     />
   );
 }
@@ -105,11 +111,13 @@ function QuestionSlide({
   question,
   index,
   reveal,
+  revealedGridGroups,
 }: {
   block: Block;
   question: Question;
   index: number;
   reveal: boolean;
+  revealedGridGroups: number;
 }) {
   return (
     <div className="flex h-full flex-col p-[90px] pb-[120px]">
@@ -133,6 +141,9 @@ function QuestionSlide({
       {question.kind === "pair" && <PairBody question={question} reveal={reveal} />}
       {question.kind === "estimate" && <EstimateBody question={question} reveal={reveal} />}
       {question.kind === "album-order" && <AlbumOrderBody question={question} reveal={reveal} />}
+      {question.kind === "connection-grid" && (
+        <ConnectionGridBody question={question} reveal={reveal} revealedGroups={revealedGridGroups} />
+      )}
       {question.kind === "wager" && <WagerBody question={question} reveal={reveal} />}
     </div>
   );
@@ -188,13 +199,15 @@ function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: bo
     <>
       <h2
         className={`mt-[50px] font-display font-bold leading-[1.12] tracking-tight ${
-          question.image ? "text-[56px]" : "text-[72px]"
+          question.image || question.followUp ? "text-[56px]" : "text-[72px]"
         }`}
       >
         {question.text}
       </h2>
       {reveal && question.points && (
-        <p className="mt-[14px] text-[24px] font-semibold text-accent">{question.points} pont</p>
+        <p className="mt-[14px] text-[24px] font-semibold text-accent">
+          {question.points.toLocaleString("hu-HU")} pont
+        </p>
       )}
       <div className="mt-auto">
         {question.image ? (
@@ -208,6 +221,24 @@ function ChoiceBody({ question, reveal }: { question: ChoiceQuestion; reveal: bo
           </div>
         ) : (
           options
+        )}
+        {question.followUp && (
+          <div className="mt-[22px] rounded-3xl border-2 border-border bg-card px-[30px] py-[20px]">
+            <p className="text-[25px] font-semibold leading-tight">
+              <span className="text-accent">Második rész.</span> {question.followUp.text}
+            </p>
+            {reveal && (
+              <p className="mt-[10px] text-[22px] font-semibold text-accent">
+                Helyes válasz: {question.followUp.answer} · {question.followUp.points.toLocaleString("hu-HU")} pont
+              </p>
+            )}
+          </div>
+        )}
+        {reveal && question.revealNote && (
+          <p className="mt-[20px] text-center text-[30px] font-semibold text-muted-foreground">
+            {question.revealNote.before}
+            <span className="text-accent">{question.revealNote.highlight}</span>
+          </p>
         )}
       </div>
     </>
@@ -243,23 +274,14 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
         )}
       </h2>
       <div className="mt-auto">
+        {reveal && question.points && (
+          <p className="mb-[14px] text-[24px] font-semibold text-accent">
+            {question.points.toLocaleString("hu-HU")} pont
+          </p>
+        )}
         {question.answerParts ? (
           reveal && (
-            <div className="grid grid-cols-2 gap-[28px]">
-              {question.answerParts.map((part) => (
-                <div
-                  key={part.label}
-                  className="rounded-3xl border-2 border-border bg-card px-[32px] py-[24px]"
-                >
-                  <p className="font-display text-[24px] font-semibold uppercase tracking-[0.16em] text-accent">
-                    {part.label} · {part.points}
-                  </p>
-                  <p className="mt-[10px] font-display text-[54px] font-extrabold leading-tight text-primary">
-                    {part.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <OpenAnswerParts answerParts={question.answerParts} revealImage={question.revealImage} />
           )
         ) : question.image ? (
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
@@ -272,12 +294,34 @@ function OpenBody({ question, reveal }: { question: OpenQuestion; reveal: boolea
           </div>
         ) : question.revealImage ? (
           reveal && (
-            <img
-              data-testid="answer"
-              src={question.revealImage.url}
-              alt={question.revealImage.alt}
-              className="answer-pop h-[640px] w-auto rounded-3xl border-2 border-border object-contain"
-            />
+            <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-[60px]">
+              <figure>
+                <img
+                  data-testid="answer"
+                  src={question.revealImage.url}
+                  alt={question.revealImage.alt}
+                  className="answer-pop h-[560px] w-full rounded-3xl border-2 border-border object-contain"
+                />
+                {question.revealImage.credit && (
+                  <figcaption className="mt-[8px] text-right text-[16px] text-muted-foreground">
+                    <a href={question.revealImage.credit.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{question.revealImage.credit.label}</a>
+                  </figcaption>
+                )}
+                {question.revealImageCredit && (
+                  <figcaption className="mt-[12px] text-[18px] text-muted-foreground">
+                    Fotó: <a
+                      href={question.revealImageCredit.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      {question.revealImageCredit.label}
+                    </a>
+                  </figcaption>
+                )}
+              </figure>
+              <AnswerCard answer={question.answer} />
+            </div>
           )
         ) : question.video ? (
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-[60px]">
@@ -380,8 +424,8 @@ function WagerBody({ question, reveal }: { question: WagerQuestion; reveal: bool
           <p className="font-display text-[38px] font-semibold uppercase tracking-[0.18em] text-accent">
             Válasszatok tétet a válasz előtt
           </p>
-          <div className="mt-[28px] grid grid-cols-3 gap-[24px]">
-            {[1, 2, 3].map((stake) => (
+          <div className="mt-[28px] grid grid-cols-2 gap-[24px]">
+            {[1, 2].map((stake) => (
               <div
                 key={stake}
                 className="rounded-3xl border-2 border-border bg-card px-[30px] py-[24px]"
@@ -393,6 +437,88 @@ function WagerBody({ question, reveal }: { question: WagerQuestion; reveal: bool
               </div>
             ))}
           </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ConnectionGridBody({
+  question,
+  reveal,
+  revealedGroups,
+}: {
+  question: ConnectionGridQuestion;
+  reveal: boolean;
+  revealedGroups: number;
+}) {
+  const groupColors = [
+    "border-primary bg-primary/20",
+    "border-accent bg-accent/20",
+    "border-cyan-300 bg-cyan-700 text-white",
+    "border-amber-200 bg-amber-600 text-white",
+  ];
+  const groupByWord = new Map(
+    question.groups.flatMap((group, groupIndex) => group.words.map((word) => [word, groupIndex] as const)),
+  );
+  const words = reveal
+    ? question.groups.flatMap((group) =>
+        group.words.toSorted(
+          (left, right) => question.numberedWords.indexOf(left) - question.numberedWords.indexOf(right),
+        ),
+      )
+    : question.words;
+
+  return (
+    <>
+      <h2 className="mt-[40px] font-display text-[52px] font-bold leading-[1.12] tracking-tight">
+        {question.text}
+      </h2>
+      <div className="mt-auto grid grid-cols-4 gap-[20px]">
+        {words.map((word) => {
+          const groupIndex = groupByWord.get(word);
+          const visible = !reveal || (groupIndex !== undefined && groupIndex < revealedGroups);
+          const color = visible && reveal && groupIndex !== undefined
+            ? groupColors[groupIndex]
+            : "border-border bg-card";
+          return (
+            <div
+              key={word}
+              className={`relative grid h-[130px] place-items-center rounded-2xl border-2 font-display text-[46px] font-bold ${color}`}
+            >
+              {visible && (
+                <>
+                  <span className="absolute left-[16px] top-[10px] font-display text-[20px] font-semibold opacity-80">
+                    {question.numberedWords.indexOf(word) + 1}
+                  </span>
+                  <span className="flex flex-col items-center leading-tight">
+                    <span>{word}</span>
+                    {reveal && question.details[word] && (
+                      <span
+                        className={`mt-[8px] text-[24px] font-semibold ${
+                          groupIndex !== undefined && groupIndex >= 2 ? "text-white/75" : "text-muted-foreground"
+                        }`}
+                      >
+                        {question.details[word]}
+                      </span>
+                    )}
+                  </span>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {reveal && (
+        <div className="mt-[24px] grid grid-cols-2 gap-x-[40px] gap-y-[12px]">
+          {question.groups.slice(0, revealedGroups).map((group, index) => (
+            <p key={group.name} className="text-[25px] font-semibold">
+              <span className="text-accent">{index + 1}.</span> {group.name} · {group.words
+                .map((word) => question.numberedWords.indexOf(word) + 1)
+                .toSorted((left, right) => left - right)
+                .join(", ")} · 2 pont
+            </p>
+          ))}
         </div>
       )}
     </>
@@ -432,38 +558,19 @@ function PairFigure({
 function PairBody({ question, reveal }: { question: PairQuestion; reveal: boolean }) {
   return (
     <>
-      <div className="mt-[34px] flex min-h-[120px] items-center justify-between gap-[40px]">
+      <div className="mt-[34px] flex min-h-[120px] items-center gap-[40px]">
         <h2 className="font-display text-[46px] font-bold leading-[1.12] tracking-tight">
           {question.text}
         </h2>
-        {reveal && (
-          <div
-            data-testid="answer"
-            className="answer-pop shrink-0 rounded-3xl bg-primary px-[40px] py-[18px] text-primary-foreground"
-          >
-            <p className="font-display text-[22px] font-semibold uppercase tracking-[0.25em]">
-              Válasz
-            </p>
-            <p className="font-display text-[54px] font-extrabold leading-[1.05]">
-              {question.answer}
-            </p>
-          </div>
-        )}
       </div>
-      <div className="mt-auto grid grid-cols-[600px_minmax(0,1fr)] gap-[40px]">
-        <PairFigure
-          image={question.celebrity.image}
-          name={question.celebrity.name}
-          country={question.celebrity.country}
-          reveal={reveal}
-        />
-        <PairFigure
-          image={question.place.image}
-          name={question.place.name}
-          country={question.place.country}
-          reveal={reveal}
-        />
-      </div>
+      {reveal ? (
+        <PairReveal question={question} />
+      ) : (
+        <div className="mt-auto grid grid-cols-[600px_minmax(0,1fr)] gap-[40px]">
+          <PairFigure image={question.celebrity.image} name={question.celebrity.name} country={question.celebrity.country} reveal={false} />
+          <PairFigure image={question.place.image} name={question.place.name} country={question.place.country} reveal={false} />
+        </div>
+      )}
     </>
   );
 }

@@ -36,6 +36,7 @@ function Index() {
   const current = Math.min(Math.max(Math.round(s), 0), last);
   const slide = slides[current];
   const [scale, setScale] = useState<number | null>(null);
+  const [revealedGridGroups, setRevealedGridGroups] = useState(0);
 
   const go = useCallback(
     (target: number) => {
@@ -50,12 +51,27 @@ function Index() {
   const isVideo = slide?.kind === "video";
   const isAudio = slide?.kind === "audio";
 
-  /** On a media slide the first press starts playback; any other press moves on. */
+  useEffect(() => {
+    setRevealedGridGroups(
+      slide?.kind === "question" && slide.reveal && slide.question.kind === "connection-grid" ? 1 : 0,
+    );
+  }, [current, slide]);
+
+  /** Media starts on the first press; 4×4 answers reveal one group at a time. */
   const forward = useCallback(() => {
+    if (
+      slide?.kind === "question" &&
+      slide.reveal &&
+      slide.question.kind === "connection-grid" &&
+      revealedGridGroups < slide.question.groups.length
+    ) {
+      setRevealedGridGroups((count) => Math.min(count + 1, slide.question.groups.length));
+      return;
+    }
     const media = isVideo ? videoRef.current : isAudio ? audioRef.current : null;
     if (media && media.paused && !media.ended) void media.play();
     else go(current + 1);
-  }, [isVideo, isAudio, go, current]);
+  }, [isVideo, isAudio, go, current, revealedGridGroups, slide]);
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -104,6 +120,7 @@ function Index() {
               slide={slide}
               videoRef={videoRef}
               audioRef={audioRef}
+              revealedGridGroups={revealedGridGroups}
               onVideoEnded={() => go(current + 1)}
             />
           ) : null}
