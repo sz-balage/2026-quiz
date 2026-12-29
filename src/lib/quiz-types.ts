@@ -101,4 +101,5 @@ export type Block = {
   points: number;
   questions: Question[];
   breakAfter?: boolean;
+  yearRollSequence?: number[];
 };

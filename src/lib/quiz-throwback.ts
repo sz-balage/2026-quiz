@@ -5,6 +5,7 @@ import type { Block } from "./quiz-types";
 export const throwbackBlock: Omit<Block, "number"> = {
   name: "Throwback",
   points: 10,
+  yearRollSequence: [2026, 2021, 2016, 2011, 2006, 2001],
   questions: [
     {
       kind: "choice",

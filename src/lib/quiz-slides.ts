@@ -3,6 +3,8 @@ import type { Block, Question, QuizAudio, QuizVideo } from "./quiz-types";
 export type Slide =
   | { kind: "title" }
   | { kind: "break" }
+  | { kind: "year-roll"; fromYear: number; toYear: number }
+  | { kind: "results" }
   | { kind: "block"; block: Block }
   | { kind: "answers"; block: Block }
   | { kind: "video"; block: Block; video: QuizVideo }
@@ -15,6 +17,11 @@ export function buildSlides(source: Block[]): Slide[] {
   const slides: Slide[] = [{ kind: "title" }];
   for (const block of source) {
     slides.push({ kind: "block", block });
+    const introFromYear = block.yearRollSequence?.[0];
+    const introToYear = block.yearRollSequence?.[1];
+    if (introFromYear !== undefined && introToYear !== undefined) {
+      slides.push({ kind: "year-roll", fromYear: introFromYear, toYear: introToYear });
+    }
     block.questions.forEach((question, index) => {
       if ((question.kind === "choice" || question.kind === "open") && question.hint && question.stake) {
         slides.push({ kind: "hint", block, hint: question.hint, stake: question.stake });
@@ -29,6 +36,11 @@ export function buildSlides(source: Block[]): Slide[] {
         slides.push({ kind: "video", block, video: question.video });
       }
       slides.push({ kind: "question", block, question, index, reveal: false });
+      const fromYear = block.yearRollSequence?.[index + 1];
+      const toYear = block.yearRollSequence?.[index + 2];
+      if (fromYear !== undefined && toYear !== undefined) {
+        slides.push({ kind: "year-roll", fromYear, toYear });
+      }
     });
     slides.push({ kind: "answers", block });
     block.questions.forEach((question, index) => {
@@ -40,5 +52,6 @@ export function buildSlides(source: Block[]): Slide[] {
     });
     if (block.breakAfter) slides.push({ kind: "break" });
   }
+  slides.push({ kind: "results" });
   return slides;
 }

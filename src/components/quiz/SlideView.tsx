@@ -4,6 +4,8 @@ import { AlbumOrderBody, AudioSlide, HintSlide, VideoSlide } from "./MediaSlides
 import { OpenAnswerParts } from "./OpenAnswerParts";
 import { PairReveal } from "./PairReveal";
 import { BreakSlide } from "./BreakSlide";
+import { YearRollSlide } from "./YearRollSlide";
+import { ResultsSlide } from "./ResultsSlide";
 
 import {
   quizTitle,
@@ -36,6 +38,10 @@ export function SlideView({
 }) {
   if (slide.kind === "title") return <TitleSlide />;
   if (slide.kind === "break") return <BreakSlide />;
+  if (slide.kind === "year-roll") {
+    return <YearRollSlide fromYear={slide.fromYear} toYear={slide.toYear} />;
+  }
+  if (slide.kind === "results") return <ResultsSlide />;
   if (slide.kind === "video") {
     return <VideoSlide video={slide.video} videoRef={videoRef} onEnded={onVideoEnded} />;
   }
